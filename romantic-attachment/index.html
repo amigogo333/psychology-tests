@@ -1,20 +1,597 @@
-<!doctype html><html lang="zh-Hant-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#f8f5ee"><title>戀愛裡的我｜自我探索練習室</title><style>
+<!doctype html><html lang="zh-Hant-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#f8f5ee"><title>戀愛裡的我｜伴侶依附模式自評</title><style>
 :root{--paper:#f8f5ee;--ink:#213d35;--green:#335847;--rose:#9d5554;--line:#d3d6c9;--serif:"Noto Serif TC","Songti TC","PMingLiU",serif}*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.8 "Noto Sans TC","Microsoft JhengHei",sans-serif}header,main,footer{width:min(100% - 40px,1040px);margin:auto}header{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);padding:21px 0}.brand{font-family:var(--serif);font-weight:700;letter-spacing:.12em}.brand:before{content:"❦";font-size:24px;color:var(--rose);margin-right:8px}header a,footer a,details a{color:var(--green)}button{font:inherit;cursor:pointer}button:focus-visible,a:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid #a35b37;outline-offset:3px}button:disabled{cursor:default;opacity:.48}h1,h2,h3{font-family:var(--serif);line-height:1.4;margin:0;font-weight:700}h1{font-size:clamp(2.7rem,6vw,4.8rem);letter-spacing:.045em}h2{font-size:clamp(1.65rem,3vw,2.35rem)}p{margin:.7em 0 1.05em}.hero{display:grid;grid-template-columns:1.25fr .85fr;gap:40px;align-items:center;padding:clamp(40px,7vw,84px) 0}.hero p{max-width:32em}.art{background:#dddcc9;aspect-ratio:1.44;border-radius:80px 4px 80px 4px;display:grid;place-items:center;overflow:hidden;position:relative}.letter{width:66%;height:58%;position:relative;transform:rotate(-9deg);background:#faf1da;box-shadow:7px 10px 0 #9c9b7b66;isolation:isolate}.letter:before,.letter:after{content:"";position:absolute;inset:0}.letter:before{background:#e5d6b8;clip-path:polygon(0 0,50% 57%,100% 0,100% 8%,50% 65%,0 8%)}.letter:after{background:#f3e8cc;clip-path:polygon(0 0,100% 0,50% 56%)}.seal{position:absolute;top:43%;left:43%;z-index:1;width:18%;aspect-ratio:1;border-radius:48% 54% 46% 51%;color:#f5d6bf;background:#9e5550;box-shadow:inset 0 0 0 4px #aa6860;display:grid;place-items:center;font-family:serif}.choices{display:grid;grid-template-columns:1fr 1fr;gap:20px}.card,.panel{background:#fffdf8;border:1px solid var(--line);border-radius:12px;padding:clamp(20px,3vw,36px)}.card{display:flex;flex-direction:column;align-items:flex-start}.card p{flex:1}.card h2{font-size:1.55rem}.primary,.secondary{padding:9px 22px;min-height:46px;border-radius:6px;border:1px solid var(--green);background:var(--green);color:#fff}.secondary{background:transparent;color:var(--green)}.panel{max-width:780px;margin:32px auto}.panel h2{margin:10px 0 22px}.muted,footer,small{font-size:.9rem;color:#53665b}.tools,.actions{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.actions{margin-top:22px}.opts{display:grid;gap:8px}.opt{position:relative;display:flex;align-items:center;gap:12px;padding:9px 15px;min-height:44px;border:1px solid var(--line);border-radius:7px;cursor:pointer}.opt:has(input:checked){background:#e7eee5;border-color:var(--green)}input{accent-color:var(--green);width:17px;height:17px;flex-shrink:0}.textbtn{border:0;background:none;color:var(--green);text-decoration:underline;padding:6px}.meter{width:100%;height:5px;accent-color:var(--green)}.lead{font-size:1.1rem}.scores{display:grid;grid-template-columns:1fr 1fr;gap:12px}.score,.note{background:#eff2e9;padding:15px 20px;border-radius:8px}.score strong{font-size:1.7rem;margin-right:.35em}.note{margin:16px 0}.note p{margin:4px 0}.review{margin:28px 0}details{border-bottom:1px solid var(--line);padding:13px 0}summary{cursor:pointer;font-weight:700}footer{margin-top:35px;padding:18px 0 35px;border-top:1px solid var(--line)}[hidden]{display:none!important}@media(max-width:650px){header,main,footer{width:calc(100% - 28px)}.hero{grid-template-columns:1fr 85px;gap:5px;padding:32px 0}.hero p{grid-column:1/-1}.art{border-radius:20px 2px}.choices{grid-template-columns:1fr}.hero h1{font-size:2.7rem}.panel{margin:18px auto}.scores{gap:6px}.score{padding:10px}.score strong{display:block}.brand{letter-spacing:0}.actions button{padding:8px 14px}}
-</style></head><body><header><span class="brand">自我探索練習室</span><a href="#about">關於測驗</a></header><main><div id="app"></div><details id="about"><summary>關於測驗與計分</summary><p>本活動供課堂自我探索。九題依 ECR-RS 伴侶版本翻譯，這份教學譯文尚未獨立驗證。第 1 至 4 題反向計分，第 1 至 6 題平均為依附逃避，第 7 至 9 題平均為依附焦慮。兩項各為 1–7 分。</p><p>教學回饋以平均 ≤3 為偏低、≥5 為偏高，其間保留中段。四種原型供理解關係經驗，分界並非診斷標準。作答僅保留在此頁面，重新整理後即清除。</p><p><a href="https://labs.psychology.illinois.edu/~rcfraley/measures/relstructures.htm">原量表與計分說明</a> · <a href="https://doi.org/10.1037/pspp0000027">成人依附向度研究</a></p></details></main><footer>人文素養　／　親密關係</footer><script id="bank" type="application/json">{"items": [["Q1", "有需要時，向對方尋求支持對我有幫助。", "依附逃避", "反向", "向伴侶求助的經驗"], ["Q2", "我通常會和對方談自己的難題和顧慮。", "依附逃避", "反向", "平時會不會談困難"], ["Q3", "遇到事情時，我會和對方商量。", "依附逃避", "反向", "讓伴侶參與討論"], ["Q4", "我覺得自己可以很自在地依靠對方。", "依附逃避", "反向", "依靠伴侶的自在程度"], ["Q5", "向對方敞開心事時，我會覺得不自在。", "依附逃避", "正向", "自我揭露時的不自在"], ["Q6", "我傾向不讓對方知道我內心深處的感受。", "依附逃避", "正向", "保留內心感受的傾向"], ["Q7", "我常擔心對方其實不太在乎我。", "依附焦慮", "正向", "害怕不被重視"], ["Q8", "我害怕對方會離我而去。", "依附焦慮", "正向", "擔心伴侶離開這段關係"], ["Q9", "我擔心對方在乎我的程度，不如我在乎對方。", "依附焦慮", "正向", "擔心彼此的在意不對等"]], "options": ["非常符合", "符合", "有點符合", "介於符合與不符合之間", "有點不符合", "不符合", "非常不符合"], "profiles": [["低／低", "偏低", "偏低", "接近安全型", "你通常相信伴侶在乎你，也比較自在地向對方求助。你仍可能因失約而生氣，並且有能力說明自己希望怎樣被對待。", "想起一次有分歧卻仍能放心開口的經驗。對方做了什麼？", "「那次我其實有些失望，可以一起商量下次怎麼安排嗎？」"], ["高／低", "偏高", "偏低", "接近焦慮型", "你願意親近對方，也比較容易擔心自己沒那麼被在乎。在關係不明朗的時候，你可能特別想得到一個明確回應。", "你期待伴侶確認的是時間、承諾，還是對你的感情？", "「你臨時改期，我有點不安。我們可以先約好下次見面的時間嗎？」"], ["低／高", "偏低", "偏高", "接近疏離逃避型", "你較少擔心關係會消失，但讓伴侶看見脆弱或依靠對方，可能讓你不自在。留給自己空間，是你熟悉的做法。", "最近一次自己撐過去時，你真的想獨處，還是其實希望有人陪？", "「我想先自己整理一下，今晚你願意聽我說個幾分鐘嗎？」"], ["高／高", "偏高", "偏高", "接近恐懼逃避型", "你在意伴侶會不會離開，敞開自己卻也可能讓你不安。想確認關係、同時想保留距離，兩種感受可能一起出現。", "如果由你決定時間與界線，哪一小部分心事是你願意分享的？", "「我想讓你知道這件事，但還沒有準備好說細節。你可以先陪我一下嗎？」"], ["中／低", "中段", "偏低", "自在靠近，對失去連結的感受落在中段", "你的回答顯示你大致願意依靠伴侶。你對關係是否穩定的感受，還可以用自己的經驗說得更清楚。", "在哪些情況下你安心等待，哪些情況下你需要對方回應？", "「我很願意和你談，也想讓你知道什麼時候我會不安。」"], ["中／高", "中段", "偏高", "較常保留距離，對失去連結的感受落在中段", "向伴侶敞開或依靠對方可能有些不自在。至於對方會不會離開，你的回答沒有集中在某一端。", "你保留心事時，通常在顧慮什麼？什麼情況下你願意多說一些？", "「我需要一點時間，想好了我會再告訴你。」"], ["低／中", "偏低", "中段", "較少擔心失去連結，親近感落在中段", "你通常不太擔心被離開。說心事和向對方求助的感受，可再回到具體時刻分開看。", "談日常的小煩惱和談難以啟齒的事，你的自在程度相同嗎？", "「有些事我很好開口，有些事我想慢慢來。」"], ["高／中", "偏高", "中段", "較擔心失去連結，親近感落在中段", "你較常擔心伴侶是否仍在乎你。你願意依靠或表達感受的程度，從這次回答看來接近中段。", "擔心失去對方時，你想靠近、想停一下，還是兩者都有？", "「這件事讓我很在意，我想找個我們都方便的時候談。」"], ["中／中", "中段", "中段", "兩個向度都在中段", "兩個平均分都接近量尺中央。可能是多數題目你都選中間，也可能是不同題目的感受差很多。", "找出你最有把握的一題和最難回答的一題。這兩題分別讓你想到什麼？", "「要看當時發生什麼事。我想先從一個例子說起。」"]], "scenarios": [{"id": "S1", "theme": "訊息延遲", "stem": "伴侶三小時沒回訊息，小庭又傳了一則。想了解小庭是否常擔心失去連結，最值得追問什麼？", "key": "B", "options": [["A", "平常使用哪個通訊軟體？", "平台提供背景，無法說明她如何解讀沉默。"], ["B", "她當時想到什麼？遇到類似延遲，是否常擔心對方不再在乎她？", "先問對延遲的解讀，再問是否反覆出現。傳訊次數本身容許多種解釋。"], ["C", "第二則訊息隔了幾分鐘才送出？", "時間可幫助還原事件，仍須知道她是在確認行程，或擔心關係改變。"]]}, {"id": "S2", "theme": "不習慣接受安慰", "stem": "每次受挫，阿岑都很少擔心伴侶會離開。對方幾次願意聽，他也想被了解，卻因不習慣被看見脆弱而轉開話題。哪個解讀最貼近線索？", "key": "C", "options": [["A", "他一定不夠喜歡伴侶。", "題目沒有提供感情深淺的證據。可以喜歡一個人，又不習慣依靠對方。"], ["B", "他較常擔心被拋下，也願意親近。", "故事裡他對關係的延續較放心，主要困難是揭露脆弱。"], ["C", "他的焦慮可能偏低，逃避可能偏高。", "長期少擔心被離棄、揭露又不自在，分別提供了兩個向度的線索。"]]}, {"id": "S3", "theme": "臨時改約", "stem": "每當約會臨時改期，子安很快就擔心對方沒那麼喜歡自己。他願意說出這份擔心，也希望伴侶陪他談。哪個向度組合值得進一步了解？", "key": "A", "options": [["A", "焦慮可能偏高，逃避可能偏低。", "擔心自己不被在乎，提供了焦慮的線索。願意向伴侶敞開，則顯示逃避可能偏低。"], ["B", "兩個向度都可能偏高，因為他很難受。", "難受的強度不能單獨說明逃避程度。留意他是否自在地和伴侶談。"], ["C", "兩個向度都可能偏低，因為他願意溝通。", "願意溝通顯示他能靠近，但仍要保留反覆擔心不被在乎的線索。"]]}, {"id": "S4", "theme": "很想見面卻不敢開口", "stem": "小禾多次因怕伴侶不再在乎自己而失眠。對方邀她談心時，她又怕說出需要會受傷，常把已經打好的求助訊息刪掉。哪一項最切合？", "key": "B", "options": [["A", "她想被陪伴，逃避一定偏低。", "對陪伴的渴望和敞開自己的自在程度可以不同。"], ["B", "擔心被離開、又不敢敞開，兩個向度都可能偏高。", "題目同時給了對連結的不安，以及依靠對方時的不自在。"], ["C", "從這些行為可以推知她小時候發生過什麼。", "現在的反應並未提供童年事件的證據。可以先了解當前互動。"]]}, {"id": "S5", "theme": "異地與修復", "stem": "伴侶要去外地實習。小恩捨不得，有時也會吃醋，但通常相信對方在乎自己，也能直接商量怎樣維持聯絡。哪個解讀有根據？", "key": "C", "options": [["A", "只要吃醋，就足以判為依附焦慮偏高。", "一次情緒提供的資訊有限。要看長期如何解讀關係，以及能否得到安心感。"], ["B", "既然信任，應該不需要討論聯絡頻率。", "依附安全的人也可以表達希望與界線，協商聯絡方式正是其中一例。"], ["C", "捨不得、吃醋，可以與信任伴侶、自在溝通並存。", "安全傾向容得下分離的不捨。故事裡較有辨別力的是信任和能自在求助。"]]}, {"id": "S6", "theme": "手機密碼與界線", "stem": "對方曾擅自公開小光的私訊。現在對方要求手機密碼，小光拒絕了。從這次拒絕可以推論什麼？", "key": "A", "options": [["A", "這是有具體脈絡的隱私界線，單憑它判不出依附逃避。", "曾經發生的越界會影響信任。應尊重界線，並另外了解日常求助與親近的感受。"], ["B", "拒絕給密碼，表示他不願建立親密關係。", "願意親近和願意交出密碼是兩件事。密碼不能當作親密能力的指標。"], ["C", "交出密碼會證明小光是安全型。", "是否交出密碼無法驗證依附傾向。關係裡可以保有隱私。"]]}, {"id": "S7", "theme": "一個向度接近中央", "stem": "一位學生的依附焦慮是 5.67 分，依附逃避是 4.00 分。依本教材的回饋方式，哪一種說法較準確？", "key": "B", "options": [["A", "焦慮較高，所以一定是焦慮型。", "焦慮型原型還包含較低的逃避。這份回答的逃避分數落在中段。"], ["B", "較擔心失去連結，對依靠或敞開的感受落在中段。", "留下兩個分數，才能看見哪些特徵比較清楚、哪些仍要回到具體經驗判讀。"], ["C", "這是四型之外的第五種依附型態。", "中段是回饋用的區域，不代表發現另一種人格或依附型態。"]]}, {"id": "S8", "theme": "換了伴侶，反應也變了", "stem": "同一位學生回想兩段關係。在前一段常怕自己不被在乎，在目前的關係裡較能放心。兩份回答如何整理？", "key": "C", "options": [["A", "只保留較焦慮的那次，才能看出真正的自己。", "挑一個極端經驗，會抹去另一段關係提供的資訊。"], ["B", "直接平均成一個分數，代表他一生的類型。", "題目指定了一位對象，跨關係平均會改變分數原本回答的問題。"], ["C", "分開寫明參照的伴侶與時期，再探討什麼互動讓感受有所不同。", "關係特定分數可以不同。過去關係是回溯作答，回憶也可能受分手經驗影響。"]]}], "sources": [["1", "Hazan 與 Shaver（1987）", "Romantic love conceptualized as an attachment process", "把依附觀點帶入成人戀愛，早期採三種描述。", "https://doi.org/10.1037/0022-3514.52.3.511"], ["2", "Bartholomew 與 Horowitz（1991）", "Attachment styles among young adults", "以自我與他人意象組成四種成人依附原型，並以訪談與自陳等資料檢驗。", "https://doi.org/10.1037/0022-3514.61.2.226"], ["3", "Fraley、Heffernan、Vicary 與 Brumbaugh（2011）", "The Experiences in Close Relationships–Relationship Structures questionnaire", "ECR-RS 的原始驗證，支持按特定關係分別測量兩個向度。", "https://doi.org/10.1037/a0022898"], ["4", "R. Chris Fraley 研究室", "Relationship Structures (ECR-RS) Questionnaire", "原題、對象指示、反向題、七點原版與後續五點用法，以及翻譯說明。", "https://labs.psychology.illinois.edu/~rcfraley/measures/relstructures.htm"], ["5", "Fraley、Hudson、Heffernan 與 Segal（2015）", "Are adult attachment styles categorical or dimensional?", "兩個樣本的分類計量分析，支持以連續向度呈現成人依附差異。", "https://doi.org/10.1037/pspp0000027"], ["6", "Simpson 與 Rholes（2017）", "Adult attachment, stress, and romantic relationships", "說明不同壓力情境如何帶出成人戀愛關係中的依附調節策略。", "https://doi.org/10.1016/j.copsyc.2016.04.006"], ["7", "Granqvist 等人（2017）", "Disorganized attachment in infancy", "釐清嬰兒混亂型觀察分類及其限制，說明為何不能用它推定虐待或個人命運。", "https://doi.org/10.1080/14616734.2017.1354040"], ["8", "Roisman 等人（2007）", "The Adult Attachment Interview and self-reports of attachment style", "比較成人依附訪談與自陳資料，兩種方法所測的面向僅有限重疊。", "https://pubmed.ncbi.nlm.nih.gov/17469952/"], ["9", "鄭文軒（2021）", "大學生依附關係對社會連結感之影響", "政治大學碩士論文。474 位台灣大學生填寫中文版 ECR-RS，是本地使用的實例。", "https://ah.lib.nccu.edu.tw/item?item_id=155868"], ["10", "Huang 與 Yeh（2026）", "Assessing adult attachment in Taiwan", "三組台灣樣本的繁體中文 ECR-R 短版研究，可作正式研究選擇工具的起點。", "https://doi.org/10.1007/s12144-026-09996-5"], ["11", "Tseng 等人（2025）", "Predicting change in relationship distress and depressive symptoms among couples in Taiwan", "台灣伴侶樣本的中文版 ECR-RS 研究，亦呈現量表在不同樣本中的限制。", "https://doi.org/10.1111/jmft.12743"]]}</script><script>
-const bank=JSON.parse(document.getElementById('bank').textContent),app=document.getElementById('app');
-let relation='',answers=[],caseAnswers=[],index=0,stage='home';
+
+.version-buttons{display:flex;flex-wrap:wrap;gap:10px}
+.reflection-review{margin-top:26px;border-top:1px solid var(--line);padding-top:20px}
+.reflection-entry{padding:12px 0}.reflection-entry+.reflection-entry{border-top:1px dashed var(--line)}
+.reflection-entry h4{margin:0;font:700 1.05rem/1.6 var(--serif)}
+.reflection-entry p{margin:5px 0}.reflection-review summary{padding:2px 0;min-height:44px}
+.reflection-feedback{line-height:1.7}
+.patterns{width:100%;max-width:820px;border-collapse:collapse;font-size:.94rem;line-height:1.55}
+.patterns caption{text-align:left;font-weight:700;padding:10px 0}
+.patterns th,.patterns td{text-align:left;vertical-align:top;padding:8px 10px;border-bottom:1px solid var(--line)}
+.patterns thead th{background:#eff2e9}.patterns tbody th{width:8em}.patterns td:nth-child(2),.patterns td:nth-child(3){white-space:nowrap}
+@media(max-width:500px){.patterns th,.patterns td{padding:7px 4px}.patterns tbody th{width:5em}}
+@media(max-width:430px){.hero{grid-template-columns:1fr}.hero .art{display:none}.version-buttons,.version-buttons button{width:100%}}
+</style></head><body><header><span class="brand">自我探索練習室</span><a href="#about">關於測驗</a></header><main><div id="app"></div><details id="about">
+<summary>關於依附模式與計分</summary>
+<p>依附焦慮反映你有多常擔心伴侶不夠在乎你、可能離開。依附逃避反映向伴侶敞開、接受支持或依靠對方時，你有多不自在。</p>
+<table class="patterns">
+<caption>兩個向度如何組成四種常見的依附模式</caption>
+<thead><tr><th scope="col">模式</th><th scope="col">焦慮</th><th scope="col">逃避</th><th scope="col">在伴侶關係裡可能有的感受</th></tr></thead>
+<tbody>
+<tr><th scope="row">安全型</th><td>偏低</td><td>偏低</td><td>遇到難處時，多半能放心開口，也相信自己的需要值得被聽見。</td></tr>
+<tr><th scope="row">焦慮型</th><td>偏高</td><td>偏低</td><td>喜歡靠近對方，聯絡突然變少時，容易擔心兩個人的感情有變化。</td></tr>
+<tr><th scope="row">疏離逃避型</th><td>偏低</td><td>偏高</td><td>較少擔心對方離開，遇到難題時習慣自己處理，讓人看見脆弱可能有些彆扭。</td></tr>
+<tr><th scope="row">恐懼逃避型</th><td>偏高</td><td>偏高</td><td>很在意對方是否會留下，靠近時又怕受傷，可能同時想得到安慰、想拉開距離。</td></tr>
+</tbody></table>
+<p>兩個版本都使用相同的九題自評。深入版再加十八道自編情境反思，可略過，每個回答都有專屬追問。依附分數只採計前九題。八道校園戀愛情境則另外提供人物判讀練習。</p>
+<p>前九題依 ECR-RS 伴侶版本翻譯，這份教學譯文尚未獨立驗證。第 1 至 4 題反向計分，第 1 至 6 題的平均為依附逃避，第 7 至 9 題的平均為依附焦慮。兩項各為 1–7 分。</p>
+<p>本站為方便課堂討論，平均 3 分以下（含 3）標為偏低，5 分以上（含 5）標為偏高。任一向度介於兩者之間，結果頁就描述中段表現。這些分界只供教學參考。</p>
+<p>作答僅保留在此頁面，重新整理後即清除。</p>
+<p><a href="https://labs.psychology.illinois.edu/~rcfraley/measures/relstructures.htm">原量表與計分說明</a> · <a href="https://labs.psychology.illinois.edu/~rcfraley/attachment.htm">成人伴侶依附理論</a> · <a href="https://doi.org/10.1037/pspp0000027">成人依附向度研究</a></p>
+</details></main><footer>人文素養　／　親密關係</footer><script id="bank" type="application/json">{"items": [["Q1", "有需要時，向對方尋求支持對我有幫助。", "依附逃避", "反向", "向伴侶求助的經驗"], ["Q2", "我通常會和對方談自己的難題和顧慮。", "依附逃避", "反向", "平時會不會談困難"], ["Q3", "遇到事情時，我會和對方商量。", "依附逃避", "反向", "讓伴侶參與討論"], ["Q4", "我覺得自己可以很自在地依靠對方。", "依附逃避", "反向", "依靠伴侶的自在程度"], ["Q5", "向對方敞開心事時，我會覺得不自在。", "依附逃避", "正向", "自我揭露時的不自在"], ["Q6", "我傾向不讓對方知道我內心深處的感受。", "依附逃避", "正向", "保留內心感受的傾向"], ["Q7", "我常擔心對方其實不太在乎我。", "依附焦慮", "正向", "害怕不被重視"], ["Q8", "我害怕對方會離我而去。", "依附焦慮", "正向", "擔心伴侶離開這段關係"], ["Q9", "我擔心對方在乎我的程度，不如我在乎對方。", "依附焦慮", "正向", "擔心彼此的在意不對等"]], "options": ["非常符合", "符合", "有點符合", "介於符合與不符合之間", "有點不符合", "不符合", "非常不符合"], "profiles": [["低／低", "偏低", "偏低", "接近安全型", "你通常相信伴侶在乎你，也比較自在地向對方求助。你仍可能因失約而生氣，並且有能力說明自己希望怎樣被對待。", "想起一次有分歧卻仍能放心開口的經驗。對方做了什麼？", "「那次我其實有些失望，可以一起商量下次怎麼安排嗎？」"], ["高／低", "偏高", "偏低", "接近焦慮型", "你願意親近對方，也比較容易擔心自己沒那麼被在乎。在關係不明朗的時候，你可能特別想得到一個明確回應。", "你期待伴侶確認的是時間、承諾，還是對你的感情？", "「你臨時改期，我有點不安。我們可以先約好下次見面的時間嗎？」"], ["低／高", "偏低", "偏高", "接近疏離逃避型", "你較少擔心關係會消失，但讓伴侶看見脆弱或依靠對方，可能讓你不自在。留給自己空間，是你熟悉的做法。", "最近一次自己撐過去時，你真的想獨處，還是其實希望有人陪？", "「我想先自己整理一下，今晚你願意聽我說個幾分鐘嗎？」"], ["高／高", "偏高", "偏高", "接近恐懼逃避型", "你在意伴侶會不會離開，敞開自己卻也可能讓你不安。想確認關係、同時想保留距離，兩種感受可能一起出現。", "如果由你決定時間與界線，哪一小部分心事是你願意分享的？", "「我想讓你知道這件事，但還沒有準備好說細節。你可以先陪我一下嗎？」"], ["中／低", "中段", "偏低", "自在靠近，對失去連結的感受落在中段", "你的回答顯示你大致願意依靠伴侶。你對關係是否穩定的感受，還可以用自己的經驗說得更清楚。", "在哪些情況下你安心等待，哪些情況下你需要對方回應？", "「我很願意和你談，也想讓你知道什麼時候我會不安。」"], ["中／高", "中段", "偏高", "較常保留距離，對失去連結的感受落在中段", "向伴侶敞開或依靠對方可能有些不自在。至於對方會不會離開，你的回答沒有集中在某一端。", "你保留心事時，通常在顧慮什麼？什麼情況下你願意多說一些？", "「我需要一點時間，想好了我會再告訴你。」"], ["低／中", "偏低", "中段", "較少擔心失去連結，親近感落在中段", "你通常不太擔心被離開。說心事和向對方求助的感受，可再回到具體時刻分開看。", "談日常的小煩惱和談難以啟齒的事，你的自在程度相同嗎？", "「有些事我很好開口，有些事我想慢慢來。」"], ["高／中", "偏高", "中段", "較擔心失去連結，親近感落在中段", "你較常擔心伴侶是否仍在乎你。你願意依靠或表達感受的程度，從這次回答看來接近中段。", "擔心失去對方時，你想靠近、想停一下，還是兩者都有？", "「這件事讓我很在意，我想找個我們都方便的時候談。」"], ["中／中", "中段", "中段", "兩個向度都在中段", "兩個平均分都接近量尺中央。可能是多數題目你都選中間，也可能是不同題目的感受差很多。", "找出你最有把握的一題和最難回答的一題。這兩題分別讓你想到什麼？", "「要看當時發生什麼事。我想先從一個例子說起。」"]], "scenarios": [{"id": "S1", "theme": "訊息延遲", "stem": "伴侶三小時沒回訊息，小庭又傳了一則。想了解小庭是否常擔心失去連結，最值得追問什麼？", "key": "B", "options": [["A", "平常使用哪個通訊軟體？", "平台提供背景，無法說明她如何解讀沉默。"], ["B", "她當時想到什麼？遇到類似延遲，是否常擔心對方不再在乎她？", "先問對延遲的解讀，再問是否反覆出現。傳訊次數本身容許多種解釋。"], ["C", "第二則訊息隔了幾分鐘才送出？", "時間可幫助還原事件，仍須知道她是在確認行程，或擔心關係改變。"]]}, {"id": "S2", "theme": "不習慣接受安慰", "stem": "每次受挫，阿岑都很少擔心伴侶會離開。對方幾次願意聽，他也想被了解，卻因不習慣被看見脆弱而轉開話題。哪個解讀最貼近線索？", "key": "C", "options": [["A", "他一定不夠喜歡伴侶。", "題目沒有提供感情深淺的證據。可以喜歡一個人，又不習慣依靠對方。"], ["B", "他較常擔心被拋下，也願意親近。", "故事裡他對關係的延續較放心，主要困難是揭露脆弱。"], ["C", "他的焦慮可能偏低，逃避可能偏高。", "長期少擔心被離棄、揭露又不自在，分別提供了兩個向度的線索。"]]}, {"id": "S3", "theme": "臨時改約", "stem": "每當約會臨時改期，子安很快就擔心對方沒那麼喜歡自己。他願意說出這份擔心，也希望伴侶陪他談。哪個向度組合值得進一步了解？", "key": "A", "options": [["A", "焦慮可能偏高，逃避可能偏低。", "擔心自己不被在乎，提供了焦慮的線索。願意向伴侶敞開，則顯示逃避可能偏低。"], ["B", "兩個向度都可能偏高，因為他很難受。", "難受的強度不能單獨說明逃避程度。留意他是否自在地和伴侶談。"], ["C", "兩個向度都可能偏低，因為他願意溝通。", "願意溝通顯示他能靠近，但仍要保留反覆擔心不被在乎的線索。"]]}, {"id": "S4", "theme": "很想見面卻不敢開口", "stem": "小禾多次因怕伴侶不再在乎自己而失眠。對方邀她談心時，她又怕說出需要會受傷，常把已經打好的求助訊息刪掉。哪一項最切合？", "key": "B", "options": [["A", "她想被陪伴，逃避一定偏低。", "對陪伴的渴望和敞開自己的自在程度可以不同。"], ["B", "擔心被離開、又不敢敞開，兩個向度都可能偏高。", "題目同時給了對連結的不安，以及依靠對方時的不自在。"], ["C", "從這些行為可以推知她小時候發生過什麼。", "現在的反應並未提供童年事件的證據。可以先了解當前互動。"]]}, {"id": "S5", "theme": "異地與修復", "stem": "伴侶要去外地實習。小恩捨不得，有時也會吃醋，但通常相信對方在乎自己，也能直接商量怎樣維持聯絡。哪個解讀有根據？", "key": "C", "options": [["A", "只要吃醋，就足以判為依附焦慮偏高。", "一次情緒提供的資訊有限。要看長期如何解讀關係，以及能否得到安心感。"], ["B", "既然信任，應該不需要討論聯絡頻率。", "依附安全的人也可以表達希望與界線，協商聯絡方式正是其中一例。"], ["C", "捨不得、吃醋，可以與信任伴侶、自在溝通並存。", "安全傾向容得下分離的不捨。故事裡較有辨別力的是信任和能自在求助。"]]}, {"id": "S6", "theme": "手機密碼與界線", "stem": "對方曾擅自公開小光的私訊。現在對方要求手機密碼，小光拒絕了。從這次拒絕可以推論什麼？", "key": "A", "options": [["A", "這是有具體脈絡的隱私界線，單憑它判不出依附逃避。", "曾經發生的越界會影響信任。應尊重界線，並另外了解日常求助與親近的感受。"], ["B", "拒絕給密碼，表示他不願建立親密關係。", "願意親近和願意交出密碼是兩件事。密碼不能當作親密能力的指標。"], ["C", "交出密碼會證明小光是安全型。", "是否交出密碼無法驗證依附傾向。關係裡可以保有隱私。"]]}, {"id": "S7", "theme": "一個向度接近中央", "stem": "一位學生的依附焦慮是 5.67 分，依附逃避是 4.00 分。依本教材的回饋方式，哪一種說法較準確？", "key": "B", "options": [["A", "焦慮較高，所以一定是焦慮型。", "焦慮型原型還包含較低的逃避。這份回答的逃避分數落在中段。"], ["B", "較擔心失去連結，對依靠或敞開的感受落在中段。", "留下兩個分數，才能看見哪些特徵比較清楚、哪些仍要回到具體經驗判讀。"], ["C", "這是四型之外的第五種依附型態。", "中段是回饋用的區域，不代表發現另一種人格或依附型態。"]]}, {"id": "S8", "theme": "換了伴侶，反應也變了", "stem": "同一位學生回想兩段關係。在前一段常怕自己不被在乎，在目前的關係裡較能放心。兩份回答如何整理？", "key": "C", "options": [["A", "只保留較焦慮的那次，才能看出真正的自己。", "挑一個極端經驗，會抹去另一段關係提供的資訊。"], ["B", "直接平均成一個分數，代表他一生的類型。", "題目指定了一位對象，跨關係平均會改變分數原本回答的問題。"], ["C", "分開寫明參照的伴侶與時期，再探討什麼互動讓感受有所不同。", "關係特定分數可以不同。過去關係是回溯作答，回憶也可能受分手經驗影響。"]]}], "sources": [["1", "Hazan 與 Shaver（1987）", "Romantic love conceptualized as an attachment process", "把依附觀點帶入成人戀愛，早期採三種描述。", "https://doi.org/10.1037/0022-3514.52.3.511"], ["2", "Bartholomew 與 Horowitz（1991）", "Attachment styles among young adults", "以自我與他人意象組成四種成人依附原型，並以訪談與自陳等資料檢驗。", "https://doi.org/10.1037/0022-3514.61.2.226"], ["3", "Fraley、Heffernan、Vicary 與 Brumbaugh（2011）", "The Experiences in Close Relationships–Relationship Structures questionnaire", "ECR-RS 的原始驗證，支持按特定關係分別測量兩個向度。", "https://doi.org/10.1037/a0022898"], ["4", "R. Chris Fraley 研究室", "Relationship Structures (ECR-RS) Questionnaire", "原題、對象指示、反向題、七點原版與後續五點用法，以及翻譯說明。", "https://labs.psychology.illinois.edu/~rcfraley/measures/relstructures.htm"], ["5", "Fraley、Hudson、Heffernan 與 Segal（2015）", "Are adult attachment styles categorical or dimensional?", "兩個樣本的分類計量分析，支持以連續向度呈現成人依附差異。", "https://doi.org/10.1037/pspp0000027"], ["6", "Simpson 與 Rholes（2017）", "Adult attachment, stress, and romantic relationships", "說明不同壓力情境如何帶出成人戀愛關係中的依附調節策略。", "https://doi.org/10.1016/j.copsyc.2016.04.006"], ["7", "Granqvist 等人（2017）", "Disorganized attachment in infancy", "釐清嬰兒混亂型觀察分類及其限制，說明為何不能用它推定虐待或個人命運。", "https://doi.org/10.1080/14616734.2017.1354040"], ["8", "Roisman 等人（2007）", "The Adult Attachment Interview and self-reports of attachment style", "比較成人依附訪談與自陳資料，兩種方法所測的面向僅有限重疊。", "https://pubmed.ncbi.nlm.nih.gov/17469952/"], ["9", "鄭文軒（2021）", "大學生依附關係對社會連結感之影響", "政治大學碩士論文。474 位台灣大學生填寫中文版 ECR-RS，是本地使用的實例。", "https://ah.lib.nccu.edu.tw/item?item_id=155868"], ["10", "Huang 與 Yeh（2026）", "Assessing adult attachment in Taiwan", "三組台灣樣本的繁體中文 ECR-R 短版研究，可作正式研究選擇工具的起點。", "https://doi.org/10.1007/s12144-026-09996-5"], ["11", "Tseng 等人（2025）", "Predicting change in relationship distress and depressive symptoms among couples in Taiwan", "台灣伴侶樣本的中文版 ECR-RS 研究，亦呈現量表在不同樣本中的限制。", "https://doi.org/10.1111/jmft.12743"]]}</script>
+<script type="application/json" id="reflections">
+[
+  {
+    "theme": "等待回應",
+    "items": [
+      {
+        "title": "約好的電話",
+        "prompt": "你和伴侶約好晚上通話，時間過了，手機還沒響。哪個念頭最先出現？",
+        "options": [
+          [
+            "「大概有事耽擱了，我先去做別的事。」",
+            "等待時能把注意力放回自己，通常是因為你知道對方之後會說明，還是因為你當下正好有事可做？"
+          ],
+          [
+            "「會不會只有我把這通電話看得這麼重？」",
+            "如果對方先傳一句「會晚半小時」，你的心情會改變多少？你在意時間，還是被記得的感覺？"
+          ],
+          [
+            "「我想問問看今晚還會不會通話。」",
+            "如果得到一個明確時間，你就能安心安排晚上嗎？還有什麼希望對方知道？"
+          ]
+        ]
+      },
+      {
+        "title": "一句簡短的回覆",
+        "prompt": "你傳了一段近況，伴侶只回「嗯嗯」。你比較可能怎麼理解？",
+        "options": [
+          [
+            "我會回想自己有沒有說錯什麼。",
+            "你想到的是這兩個字本身，還是最近某次不愉快？如果沒有那次經驗，你會怎麼讀這句話？"
+          ],
+          [
+            "我想等下次見面，聽聽對方當時在忙什麼。",
+            "面對面時，哪些線索能幫你看懂對方的反應？"
+          ],
+          [
+            "我會直接問：「現在不方便聊嗎？」",
+            "你希望這個問題幫你確認對方有沒有空，還是希望對方多回應你剛剛說的事？"
+          ]
+        ]
+      },
+      {
+        "title": "好消息還沒等到回音",
+        "prompt": "你錄取了期待已久的實習，第一時間傳訊息給伴侶。等了好一會兒，你最想做什麼？",
+        "options": [
+          [
+            "先找也知道這件事的朋友分享。",
+            "跟朋友慶祝以後，你還期待伴侶給你什麼特別的回應？"
+          ],
+          [
+            "把好消息留著，等兩個人有空再好好說。",
+            "對你來說，一段專心的談話和第一時間收到回覆，各有什麼意義？"
+          ],
+          [
+            "再傳一句「我好想現在就跟你分享」。",
+            "你最想讓對方聽見錄取的結果，還是這一路等待有多不容易？"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "theme": "表達需要",
+    "items": [
+      {
+        "title": "需要有人陪一下",
+        "prompt": "報告前一天，你準備得差不多了，心裡還是緊張。你想要一點陪伴，會怎麼開口？",
+        "options": [
+          [
+            "說「你可以陪我講五分鐘電話嗎？」",
+            "你把需要說得很具體。如果對方今晚抽不開身，哪一種替代安排你也能接受？"
+          ],
+          [
+            "先說「明天有報告」，看看對方會不會主動問。",
+            "如果對方只回「加油」，你會滿足，還是會希望對方聽懂另一層意思？"
+          ],
+          [
+            "先自己準備，等比較平靜以後再提。",
+            "怎麼分辨你是享受自己整理，還是擔心一開口就會造成負擔？"
+          ]
+        ]
+      },
+      {
+        "title": "想多見一次面",
+        "prompt": "你們通常週末見面。這學期你想在平日也一起吃頓飯，但兩人的課表都很滿。你會先做什麼？",
+        "options": [
+          [
+            "先問對方這學期想怎麼安排見面的時間。",
+            "聽到對方的想法後，你會在哪個時候說出自己的期待？"
+          ],
+          [
+            "說自己有點想念，提議找一天一起吃午餐。",
+            "對你來說，這個邀請最重要的是多一次見面，還是讓對方知道你想念他？"
+          ],
+          [
+            "先等等，看對方會不會也提出來。",
+            "如果對方一直沒提，你會怎麼理解？還有哪些可能的解釋？"
+          ]
+        ]
+      },
+      {
+        "title": "今天想怎麼被陪",
+        "prompt": "你說起分組時受的委屈，伴侶馬上開始幫你想對策。這一刻你更希望有人聽你說完，你會怎麼回應？",
+        "options": [
+          [
+            "先把建議聽完，再找個空檔說自己有點難過。",
+            "在等那個空檔時，你的心情會逐漸平復，還是越來越不想說？"
+          ],
+          [
+            "先收住話題，等自己弄清楚心情再談。",
+            "怎樣的開場，會讓你下次比較容易把剛才沒說完的部分說出來？"
+          ],
+          [
+            "告訴對方：「你先聽我講完好不好？」",
+            "對方接下來若只做一件事，什麼會讓你感到自己被聽見了？"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "theme": "接受安慰",
+    "items": [
+      {
+        "title": "面試落選",
+        "prompt": "面試落選當晚，伴侶說可以過來陪你。哪一個回應比較像你？",
+        "options": [
+          [
+            "我希望對方過來，即使兩個人沒有一直說話。",
+            "安靜待在同一個空間時，對方的小動作裡，哪一個最能讓你感到安心？"
+          ],
+          [
+            "我想先一個人消化，再約明天見。",
+            "獨處到什麼時候，你通常會感覺自己準備好重新靠近？"
+          ],
+          [
+            "我會先問「你真的方便嗎？」才決定。",
+            "什麼樣的回答能讓你相信，接受陪伴也是對方願意做的選擇？"
+          ]
+        ]
+      },
+      {
+        "title": "對方想送晚餐來",
+        "prompt": "忙完一整天，你還沒吃飯。伴侶說正好經過，可以幫你帶晚餐。你最自然的反應是什麼？",
+        "options": [
+          [
+            "跟對方說想吃什麼，也說我很高興有人惦記。",
+            "這種具體的小幫忙，和談比較私人的心事，對你來說一樣容易接受嗎？"
+          ],
+          [
+            "先弄清楚會不會讓對方多跑一趟。",
+            "知道對方是順路還是特地來，會怎麼影響你接受這份心意的感受？"
+          ],
+          [
+            "我習慣自己張羅，會請對方照原來的行程走。",
+            "如果今天真的累到很想有人幫忙，你的回答會有什麼不同？"
+          ]
+        ]
+      },
+      {
+        "title": "眼淚快掉下來",
+        "prompt": "說到最近的挫折，你在伴侶面前紅了眼眶。對方坐到你身旁，這時你最希望怎樣？",
+        "options": [
+          [
+            "讓我先停一停，等我想說時再說。",
+            "你希望對方怎樣留在身旁，才能同時保有自己的空間？"
+          ],
+          [
+            "問我想被抱一下，還是想有人聽我說。",
+            "有人先問過你的意思，會讓哪一件原本不容易接受的事變得容易些？"
+          ],
+          [
+            "像平常那樣陪著我，不必特別提起眼淚。",
+            "什麼細節能讓你分辨，對方是在體貼你，還是沒有注意到你的感受？"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "theme": "獨處與界線",
+    "items": [
+      {
+        "title": "留一個下午給自己",
+        "prompt": "週末空出半天，你本來很想自己去書店。伴侶剛好邀你一起出門，你會怎麼安排？",
+        "options": [
+          [
+            "先說已有自己的安排，再找兩人都方便的時間。",
+            "你希望對方怎麼理解這半天的獨處？這個意思平常有機會說出口嗎？"
+          ],
+          [
+            "問清楚對方想做什麼，再決定自己比較想去哪裡。",
+            "做決定時，你怎麼分辨自己的興趣，和怕對方失望的心情？"
+          ],
+          [
+            "這次一起出門，另外挑一天去書店。",
+            "改期之後，你會期待相處，還是也有一點委屈？這兩種感受可以同時存在。"
+          ]
+        ]
+      },
+      {
+        "title": "剛好寫到跟你有關的事",
+        "prompt": "你正在寫私人筆記，伴侶好奇地問能不能看看。你願意怎麼分享？",
+        "options": [
+          [
+            "想用自己的話說一點，原文留給自己。",
+            "可以自己決定怎麼說，對你的安心感有什麼影響？"
+          ],
+          [
+            "挑一段我願意給對方看的內容。",
+            "你願意分享的那一段，和希望保留的部分，有什麼差別？"
+          ],
+          [
+            "直接說這本筆記是給自己看的。",
+            "什麼樣的回應會讓你知道自己的界線受到尊重？"
+          ]
+        ]
+      },
+      {
+        "title": "伴侶今天想安靜",
+        "prompt": "你期待聊聊近況，伴侶卻說「今天有點累，我想自己待一下」。你最想先做什麼？",
+        "options": [
+          [
+            "先忙自己的事，等對方準備好再聯絡。",
+            "在等待的這段時間裡，你是感到放心，還是也藏著想被回應的期待？"
+          ],
+          [
+            "約一個大概能再聊天的時間。",
+            "有了下一次聯絡的時間，你心裡哪一部分比較能安定下來？"
+          ],
+          [
+            "問問對方是不是發生了什麼事。",
+            "你想了解的是對方是否需要幫忙，還是想知道這段安靜和你有沒有關係？"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "theme": "衝突後重新靠近",
+    "items": [
+      {
+        "title": "爭執剛停下來",
+        "prompt": "剛為一件小事爭執，兩個人都安靜了。接下來，你最希望先發生什麼？",
+        "options": [
+          [
+            "先確認兩個人都還願意繼續談。",
+            "哪一句簡單的話能讓你感覺，即使意見不同，連結還在？"
+          ],
+          [
+            "各自冷靜，約好晚點再把事情說完。",
+            "怎麼約定，能讓暫停成為可以放心休息的時間？"
+          ],
+          [
+            "先一起做件熟悉的小事，例如去買杯飲料。",
+            "氣氛緩和後，你怎麼知道剛才的問題還需不需要再談？"
+          ]
+        ]
+      },
+      {
+        "title": "聽到對方道歉",
+        "prompt": "伴侶為昨天一句讓你受傷的話道歉，你仍然有些難過。你比較想怎麼回應？",
+        "options": [
+          [
+            "想告訴對方，昨天哪幾個字讓我很在意。",
+            "如果對方只能帶走一個重點，你最希望對方理解哪一部分？"
+          ],
+          [
+            "想先接住這份道歉，也給自己一點時間。",
+            "怎麼讓對方知道你收到了道歉，同時你還在整理心情？"
+          ],
+          [
+            "想一起談談，下次遇到同樣的事可以怎麼說。",
+            "除了新的做法，你是否也想讓當時的感受得到一些回應？"
+          ]
+        ]
+      },
+      {
+        "title": "發現自己誤會了",
+        "prompt": "一場不愉快過後，你才知道自己誤會了伴侶的意思。你會用哪種方式重啟談話？",
+        "options": [
+          [
+            "先傳訊息，承認自己當時聽成另一個意思。",
+            "文字讓你比較容易說清楚什麼？哪一部分你會想留到見面再說？"
+          ],
+          [
+            "當面問對方，當時原本想告訴我什麼。",
+            "如果兩個人記得不一樣，你希望怎麼繼續聽下去？"
+          ],
+          [
+            "先寫下想說的話，整理好再開口。",
+            "你通常怎麼判斷自己已經準備好，可以帶著還沒整理完的感受開口？"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "theme": "面對距離與改變",
+    "items": [
+      {
+        "title": "短期的遠距離",
+        "prompt": "下個月你們將在不同城市實習，一段時間見不到面。你最想先談哪件事？",
+        "options": [
+          [
+            "先訂一個可以期待的見面日期。",
+            "有一個共同期待的日子，會怎樣改變你面對分開的心情？"
+          ],
+          [
+            "各說說，忙起來時喜歡用什麼方式保持聯絡。",
+            "如果彼此習慣差很多，你最想保留哪一個小小的聯絡方式？"
+          ],
+          [
+            "先過幾天看看，再依實際生活調整。",
+            "出現什麼跡象時，你會主動說現在的相處方式需要調整？"
+          ]
+        ]
+      },
+      {
+        "title": "共同的習慣有了變化",
+        "prompt": "伴侶新學期多了晚課，以前一起吃晚餐的習慣得換個方式。你最捨不得的是什麼？",
+        "options": [
+          [
+            "少了每天能自然見到對方的踏實感。",
+            "還有哪些很小的互動也能給你相似的踏實感？"
+          ],
+          [
+            "少了可以把生活瑣事慢慢說完的時間。",
+            "如果每天能相處的時間變短，你最希望把哪件事留在兩人之間？"
+          ],
+          [
+            "一時說不上來，我想先看看新作息是什麼樣子。",
+            "過一段時間後，你會從哪些感受發現自己其實很懷念以前的習慣？"
+          ]
+        ]
+      },
+      {
+        "title": "一起談還沒確定的未來",
+        "prompt": "你在考慮申請外地的交換計畫，還沒做決定。什麼時候告訴伴侶，對你來說最自在？",
+        "options": [
+          [
+            "還在猶豫時就想告訴對方，聽聽彼此的想法。",
+            "你想從這場討論得到資訊、陪伴，還是對這段關係的一點確認？"
+          ],
+          [
+            "先弄清楚自己想要什麼，再邀請對方一起談。",
+            "你需要先確定哪一部分，才能一面聽對方說、一面保有自己的想法？"
+          ],
+          [
+            "有具體方案時再說，兩個人比較容易討論。",
+            "除了安排的細節，你最希望對方理解你對這個機會的哪一種心情？"
+          ]
+        ]
+      }
+    ]
+  }
+]
+</script>
+<script>
 function button(label,fn,style='primary',disabled=false){const b=document.createElement('button');b.textContent=label;b.className=style;b.disabled=disabled;b.onclick=fn;return b}
-function reset(){answers=Array(9).fill(null);caseAnswers=Array(8).fill(null);relation='';index=0;home()}
-function home(){stage='home';app.innerHTML='<section class="hero"><div><h1>戀愛裡的我</h1><p class="lead">當我需要支持，會怎麼向伴侶開口？從一段關係出發，看看自己面對親近與不安的方式。</p></div><div class="art" aria-hidden="true"><div class="letter"><span class="seal">❦</span></div></div></section><div class="choices"><section class="card"><h2>我的戀愛依附</h2><p>想著一位現任或過去的伴侶，回答九個問題，閱讀這段關係中的依附傾向。</p></section><section class="card"><h2>校園戀愛情境</h2><p>從八個虛構故事練習辨讀關係中的需要。沒有交往經驗也可以參加。</p></section></div>';const cards=app.querySelectorAll('.card');cards[0].append(button('開始九題自評',choose));cards[1].append(button('進入情境練習',()=>{index=0;scenario()},'secondary'))}
+
 function panel(title,meta=''){app.innerHTML='<section class="panel"><div class="tools"><span class="muted"></span></div><h2 tabindex="-1"></h2><div class="body"></div><div class="actions"></div></section>';app.querySelector('.tools span').textContent=meta;app.querySelector('.tools').append(button('回首頁',()=>{if((stage==='quiz'||stage==='case')&&!confirm('離開並清除目前的作答？'))return;reset()},'textbtn'));const h=app.querySelector('h2');h.textContent=title;h.focus();window.scrollTo(0,0);return app.querySelector('.body')}
 function actions(...buttons){app.querySelector('.actions').append(...buttons)}
 function paragraph(host,txt,cls=''){const p=document.createElement('p');p.className=cls;p.textContent=txt;host.append(p)}
 function radios(host,labels,selected,onChange){const group=document.createElement('div');group.className='opts';group.setAttribute('role','radiogroup');group.setAttribute('aria-label',app.querySelector('h2').textContent);labels.forEach((label,i)=>{const row=document.createElement('label');row.className='opt';const input=document.createElement('input');input.type='radio';input.name='choice';input.checked=i===selected;input.onchange=()=>onChange(i);row.append(input,document.createTextNode(label));group.append(row)});host.append(group)}
-function choose(){stage='choose';const b=panel('這次，你想回顧哪一段關係？','九題自評');paragraph(b,'請一直想著同一位伴侶。若回想過去的關係，請依交往當時的感受作答。');const opts=['現任伴侶','過去的伴侶'];const next=button('進入第一題',()=>{index=0;quiz()},'primary',!relation);radios(b,opts,opts.indexOf(relation),i=>{relation=opts[i];next.disabled=false});actions(button('改做情境練習',()=>{index=0;scenario()},'secondary'),next)}
+
 function progress(host,n,total){const p=document.createElement('progress');p.className='meter';p.max=total;p.value=n;p.setAttribute('aria-label','題目進度');host.prepend(p)}
-function quiz(){stage='quiz';const row=bank.items[index],b=panel(row[1],relation+'　／　第 '+(index+1)+' 題，共 9 題');progress(b,index+1,9);const next=button(index===8?'查看我的結果':'下一題',()=>{if(index===8)result();else{index++;quiz()}},'primary',answers[index]===null);radios(b,bank.options,answers[index]===null?-1:7-answers[index],i=>{answers[index]=7-i;next.disabled=false});actions(button(index?'上一題':'選擇關係',()=>{if(index){index--;quiz()}else choose()},'secondary'),next)}
+
 function score(vals){const avoidance=vals.slice(0,6).reduce((s,v,i)=>s+(i<4?8-v:v),0)/6,anxiety=(vals[6]+vals[7]+vals[8])/3;const band=v=>v<=3?'偏低':v>=5?'偏高':'中段';return {avoidance,anxiety,profile:bank.profiles.find(p=>p[1]===band(anxiety)&&p[2]===band(avoidance))}}
-function result(){stage='result';const {avoidance,anxiety,profile:p}=score(answers);const b=panel(p[3],relation+'　／　我的作答結果');b.innerHTML='<div class="scores"><div class="score">依附焦慮<br><strong>'+anxiety.toFixed(2)+'</strong>／ 7</div><div class="score">依附逃避<br><strong>'+avoidance.toFixed(2)+'</strong>／ 7</div></div>';paragraph(b,p[4],'lead');const note=document.createElement('div');note.className='note';note.innerHTML='<h3>想一想</h3>';paragraph(note,p[5]);b.append(note);paragraph(b,'可以這樣開口　'+p[6]);paragraph(b,'這次結果描述你在所選關係裡的感受。不同對象、時期與互動經驗，都可能讓答案有所不同。','muted');actions(button('回顧我的答案',()=>{index=0;quiz()},'secondary'),button('完成並清除作答',reset))}
+
+const bank = JSON.parse(document.getElementById('bank').textContent);
+const app = document.getElementById('app');
+const topics = JSON.parse(document.getElementById('reflections').textContent);
+const prompts = topics.flatMap(topic =>
+  topic.items.map(item => ({ ...item, theme: topic.theme }))
+);
+const coreCount = bank.items.length;
+const fullCount = coreCount + prompts.length;
+const skipLabel = '這個情境不適用／想略過';
+let relation, answers, reflectionAnswers, caseAnswers, index, stage, extended;
+
+function reset() {
+  relation = '';
+  answers = Array(coreCount).fill(null);
+  reflectionAnswers = Array(prompts.length).fill(null);
+  caseAnswers = Array(bank.scenarios.length).fill(null);
+  index = 0;
+  extended = false;
+  home();
+}
+
+function home() {
+  stage = 'home';
+  app.innerHTML = `
+    <section class="hero">
+      <div><h1>戀愛裡的我</h1>
+        <p class="lead">當我需要支持，會怎麼向伴侶開口？想著一段戀愛關係，探索自己面對親近與不安時的依附模式。</p>
+      </div>
+      <div class="art" aria-hidden="true"><div class="letter"><span class="seal">❦</span></div></div>
+    </section>
+    <div class="choices">
+      <section class="card">
+        <h2>我的依附模式</h2>
+        <p>從 9 題認識依附焦慮與依附逃避。想看見日常互動中的自己，可以選 27 題深入版，多做 18 道個人情境反思。</p>
+        <div class="version-buttons"></div>
+      </section>
+      <section class="card">
+        <h2>校園戀愛情境</h2>
+        <p>讀八個虛構故事，練習找出人物在關係裡的需要。沒有交往經驗也可以參加，每個選項都有解析。</p>
+        <div class="case-button"></div>
+      </section>
+    </div>`;
+  app.querySelector('.version-buttons').append(
+    button('開始 27 題深入版', () => { extended = true; choose(); }),
+    button('開始九題自評', () => { extended = false; choose(); }, 'secondary')
+  );
+  app.querySelector('.case-button').append(
+    button('進入情境練習', () => { index = 0; scenario(); }, 'secondary')
+  );
+}
+
+function choose() {
+  stage = 'choose';
+  const body = panel('這次，你想回顧哪一段關係？', extended ? '27 題深入版' : '9 題簡版');
+  paragraph(body, '請一直想著同一位伴侶。若回想過去的關係，請依交往當時的感受作答。');
+  paragraph(body, extended
+    ? '先完成九題自評，再回想十八個生活片段。反思題可略過，完成後可以重讀自己的選擇與回饋。'
+    : '完成後就能看見兩個向度的分數，也可以接著做十八題情境反思。', 'muted');
+  const contexts = ['現任伴侶', '過去的伴侶'];
+  let selection = relation;
+  const next = button('進入第一題', () => {
+    if (relation && selection !== relation && answers.some(v => v !== null)) {
+      if (!confirm('換一段關係會清除這次的自評與反思答案。要更換嗎？')) return;
+      answers.fill(null);
+      reflectionAnswers.fill(null);
+    }
+    relation = selection;
+    index = 0;
+    quiz();
+  }, 'primary', !relation);
+  radios(body, contexts, contexts.indexOf(relation), i => {
+    selection = contexts[i];
+    next.disabled = false;
+  });
+  actions(button('改做情境練習', () => { index = 0; scenario(); }, 'secondary'), next);
+}
+
+function quiz() {
+  stage = 'quiz';
+  const total = extended ? fullCount : coreCount;
+  const isReflection = index >= coreCount;
+  const sectionIndex = isReflection ? index - coreCount : index;
+  const values = isReflection ? reflectionAnswers : answers;
+  const story = isReflection ? prompts[sectionIndex] : null;
+  const title = isReflection ? story.title : bank.items[sectionIndex][1];
+  const body = panel(title, relation + '　／　第 ' + (index + 1) + ' 題，共 ' + total + ' 題');
+  progress(body, index + 1, total);
+  let note;
+  if (isReflection) {
+    paragraph(body, '個人情境反思 · ' + story.theme, 'muted');
+    paragraph(body, story.prompt, 'lead');
+    note = document.createElement('div');
+    note.className = 'note reflection-feedback';
+    note.setAttribute('aria-live', 'polite');
+  }
+  const choices = isReflection ? [...story.options.map(pair => pair[0]), skipLabel] : bank.options;
+  const current = values[sectionIndex];
+  const selected = current === null ? -1 : (isReflection ? current : 7 - current);
+  const last = index === total - 1;
+  const nextLabel = last ? '查看我的結果' : (index === coreCount - 1 ? '進入個人情境反思' : '下一題');
+  const next = button(nextLabel, () => {
+    if (last) result();
+    else { index++; quiz(); }
+  }, 'primary', current === null);
+  function showReflection(choice) {
+    const option = story.options[choice];
+    note.hidden = !option;
+    note.textContent = option ? option[1] : '';
+  }
+  radios(body, choices, selected, choice => {
+    values[sectionIndex] = isReflection ? choice : 7 - choice;
+    next.disabled = false;
+    if (isReflection) showReflection(choice);
+  });
+  if (isReflection) {
+    body.append(note);
+    showReflection(selected);
+  }
+  actions(button(index ? '上一題' : '選擇關係', () => {
+    if (index === 0) choose();
+    else { index--; quiz(); }
+  }, 'secondary'), next);
+}
+
+function reflectionReview(body) {
+  const section = document.createElement('section');
+  section.className = 'reflection-review';
+  const heading = document.createElement('h3');
+  heading.textContent = '我的 18 道情境反思';
+  section.append(heading);
+  const responded = prompts.filter((item, i) => item.options[reflectionAnswers[i]]).length;
+  paragraph(section, '已回應 ' + responded + ' 題，略過 ' + (prompts.length - responded) +
+    ' 題。點開主題可以回看選擇，或挑一個問題留給自己。', 'muted');
+  let cursor = 0;
+  topics.forEach(topic => {
+    const details = document.createElement('details');
+    const summary = document.createElement('summary');
+    summary.textContent = topic.theme;
+    details.append(summary);
+    for (const item of topic.items) {
+      const option = item.options[reflectionAnswers[cursor]];
+      const entry = document.createElement('div');
+      entry.className = 'reflection-entry';
+      const title = document.createElement('h4');
+      title.textContent = (coreCount + cursor + 1) + ' · ' + item.title;
+      entry.append(title);
+      paragraph(entry, item.prompt);
+      if (option) {
+        paragraph(entry, '我的選擇　' + option[0]);
+        paragraph(entry, option[1], 'muted');
+      } else {
+        paragraph(entry, '這題已略過。', 'muted');
+      }
+      details.append(entry);
+      cursor++;
+    }
+    section.append(details);
+  });
+  body.append(section);
+}
+
+function result() {
+  stage = 'result';
+  const { avoidance, anxiety, profile } = score(answers);
+  const body = panel(profile[3], relation + '　／　我的依附模式');
+  body.innerHTML = '<div class="scores"><div class="score">依附焦慮<br><strong>' +
+    anxiety.toFixed(2) + '</strong>／ 7</div><div class="score">依附逃避<br><strong>' +
+    avoidance.toFixed(2) + '</strong>／ 7</div></div>';
+  paragraph(body, '兩個向度都只按前九題計分。', 'muted');
+  paragraph(body, profile[4], 'lead');
+  const note = document.createElement('div');
+  note.className = 'note';
+  note.innerHTML = '<h3>想一想</h3>';
+  paragraph(note, profile[5]);
+  body.append(note);
+  paragraph(body, '可以這樣開口　' + profile[6]);
+  paragraph(body, '這次結果描述你在所選關係裡的感受。不同對象、時期與互動經驗，都可能讓答案有所不同。', 'muted');
+  if (extended) {
+    reflectionReview(body);
+    actions(button('回顧十八題反思', () => { index = coreCount; quiz(); }, 'secondary'));
+  } else {
+    actions(button('接著做 18 題情境反思', () => {
+      extended = true;
+      index = coreCount;
+      quiz();
+    }));
+  }
+  actions(button('回顧九題作答', () => { index = 0; quiz(); }, 'secondary'),
+    button('完成並清除作答', reset, 'secondary'));
+}
+
 function scenario(){stage='case';const s=bank.scenarios[index],b=panel(s.theme,'情境練習　／　第 '+(index+1)+' 題，共 8 題');paragraph(b,s.stem,'lead');const note=document.createElement('div');note.className='note';note.setAttribute('aria-live','polite');const next=button(index===7?'完成練習':'下一個情境',()=>{if(index===7)finishCase();else{index++;scenario()}},'primary',caseAnswers[index]===null);function explain(i){note.hidden=false;note.textContent=s.options[i][2];next.disabled=false}radios(b,s.options.map(o=>o[1]),caseAnswers[index],i=>{caseAnswers[index]=i;explain(i)});b.append(note);note.hidden=caseAnswers[index]===null;if(!note.hidden)explain(caseAnswers[index]);actions(button('上一題',()=>{index--;scenario()},'secondary',index===0),next)}
 function finishCase(){stage='done';const b=panel('你已完成八個情境','校園戀愛情境');paragraph(b,'回想其中一段互動：你看見了什麼行為？還想問當事人什麼，才能更了解對方的需要？');paragraph(b,'情境題用來練習解讀故事，不計入個人依附分數。','muted');actions(button('重新閱讀情境',()=>{index=0;scenario()},'secondary'),button('完成並回首頁',reset))}
 document.querySelector('header a').onclick=()=>{document.getElementById('about').open=true};reset();
