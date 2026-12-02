@@ -18,7 +18,6 @@ const values=`家人｜為家人留時間，也在需要時彼此照應。
 自主｜能自己決定怎麼生活、走哪條路。
 民主參與｜能對共同的規則發聲，參與決定。
 社會福祉｜希望公共服務能照顧到不同處境的人。
-環境永續｜做選擇時，會想到環境與下一代。
 文化傳承｜讓珍惜的語言、記憶與習俗延續。
 收入｜選擇工作時，我在意付出的時間與能力能換來多少報酬。
 身心健康｜留心身體和情緒，給自己休息的空間。
@@ -32,7 +31,6 @@ const values=`家人｜為家人留時間，也在需要時彼此照應。
 創造｜能把腦中的想法做成原本沒有的東西。
 成就｜完成有難度的目標，看見努力的成果。
 冒險｜願意走進陌生情境，試試未知的可能。
-美感｜留意生活裡的色彩、聲音與形式。
 真誠｜能讓自己的言行貼近內心的感受。
 信仰｜以心中相信的精神或信念指引生活。
 獨處｜擁有一段只屬於自己的時間和空間。
@@ -43,9 +41,9 @@ function pool(){return round===0?values.map((_,i)=>i):[...picks[round-1]].sort((
 function update(){const done=round===3; $('status').textContent=done?'三輪完成':'已選 '+picks[round].size+' / '+targets[round];$('next').disabled=!done&&picks[round].size!==targets[round]}
 function render(focus=true){
  const done=round===3;
- $('stage').textContent=done?'探索結果':['第一輪　32 選 10','第二輪　10 選 5','第三輪　5 選 3'][round];
+ $('stage').textContent=done?'探索結果':['第一輪　30 選 10','第二輪　10 選 5','第三輪　5 選 3'][round];
  $('title').textContent=['哪些事，對你很重要？','如果只能保留五項？','你最想守住哪三項？','我此刻的三項核心價值'][round];
- $('prompt').textContent=['從 32 張卡片選出你重視的 10 項。再點一次，就能收回選擇。','看看剛才的 10 張卡。當時間和心力有限，你想先照顧哪 5 項？','從這 5 項中，留下最希望帶進下一個重要決定的 3 項。','這三張卡記錄了你今天的選擇。可以截圖，留給未來的自己。'][round];
+ $('prompt').textContent=['從 30 張卡片選出你重視的 10 項。再點一次，就能收回選擇。','看看剛才的 10 張卡。當時間和心力有限，你想先照顧哪 5 項？','從這 5 項中，留下最希望帶進下一個重要決定的 3 項。','這三張卡記錄了你今天的選擇。可以截圖，留給未來的自己。'][round];
  $('back').hidden=round===0;$('next').textContent=['進入第二輪','進入第三輪','看我的結果','重新探索'][round];$('reflection').hidden=!done;
  $('cards').replaceChildren(...pool().map(i=>{const c=document.createElement(done?'article':'button');c.className='card';const label=document.createElement('strong'),detail=document.createElement('small');label.textContent=values[i][0];detail.textContent=values[i][1];c.append(label,detail);
  if(!done){c.setAttribute('aria-pressed',picks[round].has(i));c.onclick=()=>{let s=picks[round];if(s.has(i)){s.delete(i)}else if(s.size<targets[round]){s.add(i)}else{$('status').textContent='已選滿，請先取消一項';return}c.setAttribute('aria-pressed',s.has(i));update()}}return c}));update();if(focus){window.scrollTo(0,0);$('title').focus({preventScroll:true})}}
