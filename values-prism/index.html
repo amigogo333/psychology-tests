@@ -20,13 +20,15 @@ const values=`家人｜為家人留時間，也在需要時彼此照應。
 社會福祉｜希望公共服務能照顧到不同處境的人。
 環境永續｜做選擇時，會想到環境與下一代。
 文化傳承｜讓珍惜的語言、記憶與習俗延續。
-經濟安定｜有能力負擔日常開銷與意外支出。
+收入｜選擇工作時，我在意付出的時間與能力能換來多少報酬。
 身心健康｜留心身體和情緒，給自己休息的空間。
 安全感｜生活有基本保障，遇到變動也有依靠。
 生活平衡｜能為工作、關係與休閒各留一些時間。
-樂趣｜願意把時間花在讓自己開心的事上。
+物質享受｜我願意花錢品嚐美食、挑選喜愛的物品，享受生活的質感。
 好奇｜碰到不懂的事，想追問它為什麼如此。
-成長｜願意練習，讓自己比昨天更有能力。
+學習成長｜我喜歡學會新事物，也看重練習帶來的進步。
+挑戰｜遇到需要踮起腳尖才搆得到的目標，我會想試試自己的能耐。
+影響力｜我希望自己的想法能讓別人重新思考，或改變團體的決定。
 創造｜能把腦中的想法做成原本沒有的東西。
 成就｜完成有難度的目標，看見努力的成果。
 冒險｜願意走進陌生情境，試試未知的可能。
@@ -41,9 +43,9 @@ function pool(){return round===0?values.map((_,i)=>i):[...picks[round-1]].sort((
 function update(){const done=round===3; $('status').textContent=done?'三輪完成':'已選 '+picks[round].size+' / '+targets[round];$('next').disabled=!done&&picks[round].size!==targets[round]}
 function render(focus=true){
  const done=round===3;
- $('stage').textContent=done?'探索結果':['第一輪　30 選 10','第二輪　10 選 5','第三輪　5 選 3'][round];
+ $('stage').textContent=done?'探索結果':['第一輪　32 選 10','第二輪　10 選 5','第三輪　5 選 3'][round];
  $('title').textContent=['哪些事，對你很重要？','如果只能保留五項？','你最想守住哪三項？','我此刻的三項核心價值'][round];
- $('prompt').textContent=['從 30 張卡片選出你重視的 10 項。再點一次，就能收回選擇。','看看剛才的 10 張卡。當時間和心力有限，你想先照顧哪 5 項？','從這 5 項中，留下最希望帶進下一個重要決定的 3 項。','這三張卡記錄了你今天的選擇。可以截圖，留給未來的自己。'][round];
+ $('prompt').textContent=['從 32 張卡片選出你重視的 10 項。再點一次，就能收回選擇。','看看剛才的 10 張卡。當時間和心力有限，你想先照顧哪 5 項？','從這 5 項中，留下最希望帶進下一個重要決定的 3 項。','這三張卡記錄了你今天的選擇。可以截圖，留給未來的自己。'][round];
  $('back').hidden=round===0;$('next').textContent=['進入第二輪','進入第三輪','看我的結果','重新探索'][round];$('reflection').hidden=!done;
  $('cards').replaceChildren(...pool().map(i=>{const c=document.createElement(done?'article':'button');c.className='card';const label=document.createElement('strong'),detail=document.createElement('small');label.textContent=values[i][0];detail.textContent=values[i][1];c.append(label,detail);
  if(!done){c.setAttribute('aria-pressed',picks[round].has(i));c.onclick=()=>{let s=picks[round];if(s.has(i)){s.delete(i)}else if(s.size<targets[round]){s.add(i)}else{$('status').textContent='已選滿，請先取消一項';return}c.setAttribute('aria-pressed',s.has(i));update()}}return c}));update();if(focus){window.scrollTo(0,0);$('title').focus({preventScroll:true})}}
