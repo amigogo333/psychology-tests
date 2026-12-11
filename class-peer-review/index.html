@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-GwlRyfuTmqvfKJXs3IOY/I3oWbBqgbccC73e5fpOSY4='; style-src 'sha256-2iEQyh9coXeSjBfR3CqTpx1GAMMGtqe7m2IUyD5Gw+w='; connect-src https://class-peer-review-9c46842.classroom-studio.chatgpt.site; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-mLQCFCxpamzygUl5pXcBMhWHGmvpaZzHx4i4XxasljI='; style-src 'sha256-2iEQyh9coXeSjBfR3CqTpx1GAMMGtqe7m2IUyD5Gw+w='; connect-src https://class-peer-review-9c46842.classroom-studio.chatgpt.site; base-uri 'none'; form-action 'none'">
 <title>期末報告互評</title>
 <style>:root{font-family:system-ui,"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;color:#142931;background:#eff5f5;line-height:1.6;--blue:#12484d;--line:#cbdedc;--muted:#4f666b;--panel:#fff;--accent:#d9f1ec}
 *{box-sizing:border-box}body{margin:0;min-width:300px}a{color:#075b62}header{background:#112f36;color:#e5f4f3;padding:12px max(16px,calc((100vw - 1140px)/2));display:flex;gap:16px;align-items:center;justify-content:space-between}header a{color:white;font-weight:800;text-decoration:none;white-space:nowrap}header span{font-size:.875rem;color:#c4dfdf;white-space:nowrap}main{width:min(1140px,calc(100% - 32px));margin:28px auto 40px;min-height:60vh}h1,h2,h3,p,ul,dl,dd{margin:0}h1{font-size:clamp(1.95rem,4vw,3.2rem);line-height:1.13;letter-spacing:-.035em;margin:5px 0 9px}h2{font-size:1.42rem;line-height:1.3;margin-bottom:3px}h3{font-size:1.15rem}p{overflow-wrap:anywhere}footer{border-top:1px solid var(--line);color:var(--muted);text-align:center;font-size:.875rem;padding:15px}.intro{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:26px clamp(17px,4vw,35px);background:#dceced;border:1px solid var(--line);border-radius:20px;margin-bottom:14px}.intro p:not(.kicker){color:#3b565d}.kicker{color:#23626a;letter-spacing:.08em;font-size:.88rem;font-weight:780}.card{background:var(--panel);padding:clamp(14px,2vw,21px);border:1px solid var(--line);border-radius:15px;min-width:0}.grid{display:grid;gap:12px}.two,.teams{grid-template-columns:repeat(2,minmax(0,1fr))}.tile{text-decoration:none;color:inherit;display:block;min-height:120px}.tile:hover{border-color:#12766f}.tile .pill{margin-top:11px}.landing-foot{margin-top:22px}.stack,.form{display:grid;gap:13px}.narrow{max-width:530px;margin:auto}.narrow .textlink{display:inline-block;margin-top:14px}.muted,.empty{color:var(--muted)}.empty{padding:13px 0}.nav,.actions,.flags{display:flex;align-items:center;gap:7px;flex-wrap:wrap}.nav{margin-bottom:14px}.nav a,.nav button{font-weight:750;font-size:.94rem;padding:.48rem .74rem;border-radius:9px;border:1px solid var(--line);color:var(--blue);background:#fff;text-decoration:none}.nav .active{background:var(--blue);color:white}.nav span{margin-right:auto}.teacher-nav{align-items:stretch}
@@ -23,6 +23,7 @@ const A=$("#app");
 const remoteApi=document.body.dataset.apiOrigin;
 const tokenKey="class-peer-review-student";
 const studentEntry="https://amigogo333.github.io/psychology-tests/class-peer-review/";
+const teacherReviewUrl = classCode => (remoteApi || location.origin) + "/teacher?tab=feedback&class=" + classCode;
 function studentUrl(c,section){
   if(remoteApi){
     const params=new URLSearchParams();
@@ -78,10 +79,10 @@ function loginPage(c,teacher=false,other=false){
 const trialNotice = `<p class="notice">教師試填模式。送出結果只保存在試填區。</p>`;
 function studentHead(title,detail){
   const c=student.class;
-  return header(title,detail,C[c]+" · "+student.name+(student.team?" · "+student.team:""),logoutButton)+`<nav class="nav"><a href="${studentUrl(c)}">學生入口</a><a href="${studentUrl(c, "peer")}">組內互評與個人心得</a><a href="${studentUrl(c, "audience")}">他組報告回饋</a></nav>${student.trial ? trialNotice : ""}`;
+  return header(title,detail,C[c]+" · "+student.name+(student.team?" · "+student.team:""),logoutButton)+`<nav class="nav"><a href="${studentUrl(c)}">學生入口</a><a href="${studentUrl(c, "peer")}">組內互評與個人心得</a><a href="${studentUrl(c, "audience")}">他組報告回饋</a><a href="${studentUrl(c, "popularity")}">最佳人氣獎</a></nav>${student.trial ? trialNotice : ""}`;
 }
 function studentHome(){
-  layout(studentHead("我的填答","從下方選擇要完成的項目。")+`<div class="grid two"><a class="card tile" href="${studentUrl(student.class, "peer")}"><h2>組內互評與個人心得</h2><p>${student.trial ? "可多次送出並確認修改結果。" : "可多次修改，以 1 月 7 日 23:59 截止前最後一次成功送出為準。"}</p><span class="pill">${student.recent?"已送出，可查看":"尚未送出"}</span></a><a class="card tile" href="${studentUrl(student.class, "audience")}"><h2>他組報告回饋</h2><p>${student.trial ? "示範報告已開放，可試送一次回饋。" : "每組報告後開放，到報告當晚 23:59。每位學生每場可送出一次。"}</p><span class="pill">${student.reports.filter(x=>x.submitted).length} 場已送出</span></a></div>`);
+  layout(studentHead("我的填答","從下方選擇要完成的項目。")+`<div class="grid two"><a class="card tile" href="${studentUrl(student.class, "peer")}"><h2>組內互評與個人心得</h2><p>${student.trial ? "可多次送出並確認修改結果。" : "可多次修改，以 1 月 7 日 23:59 截止前最後一次成功送出為準。"}</p><span class="pill">${student.recent?"已送出，可查看":"尚未送出"}</span></a><a class="card tile" href="${studentUrl(student.class, "audience")}"><h2>他組報告回饋</h2><p>${student.trial ? "示範報告已開放，可試送一次回饋。" : "每組報告後開放，到報告當晚 23:59。每位學生每場可送出一次。"}</p><span class="pill">${student.reports.filter(x=>x.submitted).length} 場已送出</span></a><a class="card tile" href="${studentUrl(student.class, "popularity")}"><h2>最佳人氣獎</h2><p>投給你印象最深的報告，並查看當日得獎結果。</p></a></div>`);
   bindLogout();
 }
 function scaleInput(title,name,max,current,allowUnknown,closed=false){
@@ -102,17 +103,56 @@ function peerPage(){
     scrollTo(0,0);
   });
 }
+function audienceFields(keys, current = null) {
+  return `<legend>每項 1–10 分</legend><div class="score-list">${keys.map((key, index) =>
+    scaleInput(key, "a" + index, 10, current?.scores[index], false)).join("")}</div>
+    ${area("值得保留的亮點","good",current?.good)}
+    ${area("可以改進的地方","better",current?.better)}`;
+}
+function audienceInput(form, keys) {
+  return {scores: keys.map((_, i) => Number(form.get("a" + i))),
+    good: form.get("good") || "", better: form.get("better") || ""};
+}
 function audiencePage(chosen=null){
   const report=student.reports.find(x=>x.id===chosen);
   const available=report&&!report.submitted&&report.opens&&student.now>=report.opens&&student.now<report.closes;
   const status=r=>r.submitted?"已送出":!r.opens||student.now<r.opens?(r.closes<=student.now?"已截止":"尚未開放"):r.closes<=student.now?"已截止":"可填答";
-  layout(studentHead("他組報告回饋","請選擇你有聽到的報告。回饋只交給老師整理。")+`<div class="grid report-list">${student.reports.map(r=>`<button type="button" class="card report-choice ${r.id===chosen?"selected":""}" data-report="${esc(r.id)}" ${status(r)!=="可填答"?"disabled":""}><span>${esc(r.date)} · ${esc(r.name)}</span><span class="pill">${status(r)}</span></button>`).join("")||empty("老師尚未排定他組回饋場次。")}</div>${available?`<form class="card form" id="feedback-form"><h2>${esc(report.name)}</h2><p class="muted">${esc(report.topic)} · ${taipei(report.closes-60000)} 截止</p><label class="check"><input type="checkbox" name="absent"> 未觀看或無法評分</label><fieldset id="feedback-fields"><legend>每項 1–10 分</legend><div class="score-list">${student.audienceKeys.map((k,i)=>scaleInput(k,"a"+i,10,null,false)).join("")}</div>${area("值得保留的亮點","good")}${area("可以改進的地方","better")}</fieldset>${btn("送出這組的回饋")}</form>`:""}`);
+  layout(studentHead("他組報告回饋","請選擇你有聽到的報告。回饋只交給老師整理。")+`${student.trial ? `<p class="notice">要把評分計入正式結果，請到 <a href="${esc(teacherReviewUrl(student.class))}" target="_blank" rel="noopener">教師後台選擇實際報告組別</a>。</p>` : ""}<div class="grid report-list">${student.reports.map(r=>`<button type="button" class="card report-choice ${r.id===chosen?"selected":""}" data-report="${esc(r.id)}" ${status(r)!=="可填答"?"disabled":""}><span>${esc(r.date)} · ${esc(r.name)}</span><span class="pill">${status(r)}</span></button>`).join("")||empty("老師尚未排定他組回饋場次。")}</div>${available?`<form class="card form" id="feedback-form"><h2>${esc(report.name)}</h2><p class="muted">${esc(report.topic)} · ${taipei(report.closes-60000)} 截止</p><label class="check"><input type="checkbox" name="absent"> 未觀看或無法評分</label><fieldset id="feedback-fields">${audienceFields(student.audienceKeys)}</fieldset>${btn("送出這組的回饋")}</form>`:""}`);
   bindLogout();
   A.querySelectorAll("[data-report]").forEach(b=>b.addEventListener("click",async()=>{try{student=await api("student/view");audiencePage(b.dataset.report);$("#feedback-form")?.scrollIntoView({block:"start"});}catch(e){notice(e.message,"error");}}));
   const absent=$('#feedback-form [name="absent"]');if(absent)absent.addEventListener("change",()=>{$("#feedback-fields").disabled=absent.checked;});
   handle("#feedback-form",async f=>{
-    await api("student/feedback",{team:report.id,absent:f.get("absent")==="on",scores:student.audienceKeys.map((_,i)=>Number(f.get("a"+i))),good:f.get("good")||"",better:f.get("better")||""});
+    await api("student/feedback",{team:report.id,absent:f.get("absent")==="on",...audienceInput(f, student.audienceKeys)});
     student=await api("student/view");audiencePage();notice("已送出這場報告的回饋。");scrollTo(0,0);
+  });
+}
+function awardResult(winners, minimum) {
+  if (!winners.length) return `<p>從缺，最高票未達 ${minimum} 位同學。</p>`;
+  return `<p>${winners.length > 1 ? "並列得獎" : "得獎組別"}</p>
+    <ul>${winners.map(winner => `<li><strong>${esc(winner.name)}</strong> · ${winner.votes} 票</li>`).join("")}</ul>`;
+}
+async function popularityPage() {
+  const data = await api("student/popularity");
+  const ballot = data.open;
+  layout(studentHead("最佳人氣獎", "每位同學每天一票，公布前可以修改。") + `<div class="stack">
+    ${ballot ? `<form id="popularity-ballot" class="card form">
+      <h2>${esc(ballot.date)} 投票</h2>
+      <fieldset><legend>選擇一組</legend>
+        ${ballot.candidates.map(group => `<label class="check">
+          <input type="radio" name="team" value="${esc(group.id)}" required ${group.id === ballot.selected ? "checked" : ""}>
+          ${esc(group.name)}
+        </label>`).join("")}
+      </fieldset>
+      ${btn(ballot.selected ? "更新投票" : "送出投票")}
+    </form>` : `<section class="card"><p>${data.trial ? "最佳人氣獎由正式學生帳號投票。" : "目前沒有開放投票的場次。"}</p></section>`}
+    ${data.results.map(result => `<section class="card"><h2>${esc(result.date)} 得獎結果</h2>
+      ${awardResult(result.winners, data.minimum)}</section>`).join("")}
+  </div>`);
+  bindLogout();
+  handle("#popularity-ballot", async form => {
+    await api("student/popularity", {date: ballot.date, team: form.get("team")});
+    await popularityPage();
+    notice("已儲存你的投票。");
   });
 }
 async function start(){
@@ -124,7 +164,10 @@ async function start(){
   if(!Object.hasOwn(C,first)){entry();return;}
   if(identity.role!=="student"||identity.class!==first){loginPage(first,false,!!identity.role);return;}
   student=await api("student/view");
-  if(part==="peer")peerPage();else if(part==="audience")audiencePage();else studentHome();
+  if (part === "peer") peerPage();
+  else if (part === "audience") audiencePage();
+  else if (part === "popularity") await popularityPage();
+  else studentHome();
 }
 start().catch(e=>layout(header("暫時無法載入",e.message,"期末報告互評")+`<a href="${studentUrl()}">回到入口</a>`));
 </script>
