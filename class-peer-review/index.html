@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-mLQCFCxpamzygUl5pXcBMhWHGmvpaZzHx4i4XxasljI='; style-src 'sha256-2iEQyh9coXeSjBfR3CqTpx1GAMMGtqe7m2IUyD5Gw+w='; connect-src https://class-peer-review-9c46842.classroom-studio.chatgpt.site; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-YjYgC0IYYhNMvTK76pzUYLT9CxG9koSrCiVnBBs3G7Q='; style-src 'sha256-2iEQyh9coXeSjBfR3CqTpx1GAMMGtqe7m2IUyD5Gw+w='; connect-src https://class-peer-review-9c46842.classroom-studio.chatgpt.site; base-uri 'none'; form-action 'none'">
 <title>期末報告互評</title>
 <style>:root{font-family:system-ui,"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;color:#142931;background:#eff5f5;line-height:1.6;--blue:#12484d;--line:#cbdedc;--muted:#4f666b;--panel:#fff;--accent:#d9f1ec}
 *{box-sizing:border-box}body{margin:0;min-width:300px}a{color:#075b62}header{background:#112f36;color:#e5f4f3;padding:12px max(16px,calc((100vw - 1140px)/2));display:flex;gap:16px;align-items:center;justify-content:space-between}header a{color:white;font-weight:800;text-decoration:none;white-space:nowrap}header span{font-size:.875rem;color:#c4dfdf;white-space:nowrap}main{width:min(1140px,calc(100% - 32px));margin:28px auto 40px;min-height:60vh}h1,h2,h3,p,ul,dl,dd{margin:0}h1{font-size:clamp(1.95rem,4vw,3.2rem);line-height:1.13;letter-spacing:-.035em;margin:5px 0 9px}h2{font-size:1.42rem;line-height:1.3;margin-bottom:3px}h3{font-size:1.15rem}p{overflow-wrap:anywhere}footer{border-top:1px solid var(--line);color:var(--muted);text-align:center;font-size:.875rem;padding:15px}.intro{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:26px clamp(17px,4vw,35px);background:#dceced;border:1px solid var(--line);border-radius:20px;margin-bottom:14px}.intro p:not(.kicker){color:#3b565d}.kicker{color:#23626a;letter-spacing:.08em;font-size:.88rem;font-weight:780}.card{background:var(--panel);padding:clamp(14px,2vw,21px);border:1px solid var(--line);border-radius:15px;min-width:0}.grid{display:grid;gap:12px}.two,.teams{grid-template-columns:repeat(2,minmax(0,1fr))}.tile{text-decoration:none;color:inherit;display:block;min-height:120px}.tile:hover{border-color:#12766f}.tile .pill{margin-top:11px}.landing-foot{margin-top:22px}.stack,.form{display:grid;gap:13px}.narrow{max-width:530px;margin:auto}.narrow .textlink{display:inline-block;margin-top:14px}.muted,.empty{color:var(--muted)}.empty{padding:13px 0}.nav,.actions,.flags{display:flex;align-items:center;gap:7px;flex-wrap:wrap}.nav{margin-bottom:14px}.nav a,.nav button{font-weight:750;font-size:.94rem;padding:.48rem .74rem;border-radius:9px;border:1px solid var(--line);color:var(--blue);background:#fff;text-decoration:none}.nav .active{background:var(--blue);color:white}.nav span{margin-right:auto}.teacher-nav{align-items:stretch}
@@ -113,11 +113,22 @@ function audienceInput(form, keys) {
   return {scores: keys.map((_, i) => Number(form.get("a" + i))),
     good: form.get("good") || "", better: form.get("better") || ""};
 }
+function reportPosition(report) {
+  if (report.report_status === "waitlist") {
+    return report.report_order ? "候補 " + (report.report_order - 6) : "候補";
+  }
+  const position = report.report_order ? "第 " + report.report_order + " 組" : "";
+  if (report.report_status === "tentative") return [position, "暫排"].filter(Boolean).join(" · ");
+  return position;
+}
+function reportRowLabel(report) {
+  return [report.date, reportPosition(report), report.name].filter(Boolean).join(" · ");
+}
 function audiencePage(chosen=null){
   const report=student.reports.find(x=>x.id===chosen);
   const available=report&&!report.submitted&&report.opens&&student.now>=report.opens&&student.now<report.closes;
   const status=r=>r.submitted?"已送出":!r.opens||student.now<r.opens?(r.closes<=student.now?"已截止":"尚未開放"):r.closes<=student.now?"已截止":"可填答";
-  layout(studentHead("他組報告回饋","請選擇你有聽到的報告。回饋只交給老師整理。")+`${student.trial ? `<p class="notice">要把評分計入正式結果，請到 <a href="${esc(teacherReviewUrl(student.class))}" target="_blank" rel="noopener">教師後台選擇實際報告組別</a>。</p>` : ""}<div class="grid report-list">${student.reports.map(r=>`<button type="button" class="card report-choice ${r.id===chosen?"selected":""}" data-report="${esc(r.id)}" ${status(r)!=="可填答"?"disabled":""}><span>${esc(r.date)} · ${esc(r.name)}</span><span class="pill">${status(r)}</span></button>`).join("")||empty("老師尚未排定他組回饋場次。")}</div>${available?`<form class="card form" id="feedback-form"><h2>${esc(report.name)}</h2><p class="muted">${esc(report.topic)} · ${taipei(report.closes-60000)} 截止</p><label class="check"><input type="checkbox" name="absent"> 未觀看或無法評分</label><fieldset id="feedback-fields">${audienceFields(student.audienceKeys)}</fieldset>${btn("送出這組的回饋")}</form>`:""}`);
+  layout(studentHead("他組報告回饋","請選擇你有聽到的報告。"+(student.hours ? " 上課時段 "+student.hours+"（台灣時間）。" : ""))+`${student.trial ? `<p class="notice">要把評分計入正式結果，請到 <a href="${esc(teacherReviewUrl(student.class))}" target="_blank" rel="noopener">教師後台選擇實際報告組別</a>。</p>` : ""}<div class="grid report-list">${student.reports.map(r=>`<button type="button" class="card report-choice ${r.id===chosen?"selected":""}" data-report="${esc(r.id)}" ${status(r)!=="可填答"?"disabled":""}><span>${esc(reportRowLabel(r))}</span><span class="pill">${status(r)}</span></button>`).join("")||empty("老師尚未排定他組回饋場次。")}</div>${available?`<form class="card form" id="feedback-form"><h2>${esc(report.name)}</h2><p class="muted">${esc(report.topic)} · ${taipei(report.closes-60000)} 截止</p><label class="check"><input type="checkbox" name="absent"> 未觀看或無法評分</label><fieldset id="feedback-fields">${audienceFields(student.audienceKeys)}</fieldset>${btn("送出這組的回饋")}</form>`:""}`);
   bindLogout();
   A.querySelectorAll("[data-report]").forEach(b=>b.addEventListener("click",async()=>{try{student=await api("student/view");audiencePage(b.dataset.report);$("#feedback-form")?.scrollIntoView({block:"start"});}catch(e){notice(e.message,"error");}}));
   const absent=$('#feedback-form [name="absent"]');if(absent)absent.addEventListener("change",()=>{$("#feedback-fields").disabled=absent.checked;});
