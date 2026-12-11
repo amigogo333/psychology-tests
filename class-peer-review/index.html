@@ -5,13 +5,87 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-YjYgC0IYYhNMvTK76pzUYLT9CxG9koSrCiVnBBs3G7Q='; style-src 'sha256-2iEQyh9coXeSjBfR3CqTpx1GAMMGtqe7m2IUyD5Gw+w='; connect-src https://class-peer-review-9c46842.classroom-studio.chatgpt.site; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-5tdo/bYj9aGvuRZ92OS1lV5pQVZaSfd4HncMnxMmvHs='; style-src 'sha256-m3d/1B+B9xqFxcABAkC+Nx08kH5Xa5PBsZxm54NeLng='; connect-src https://class-peer-review-9c46842.classroom-studio.chatgpt.site; base-uri 'none'; form-action 'none'">
 <title>期末報告互評</title>
 <style>:root{font-family:system-ui,"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;color:#142931;background:#eff5f5;line-height:1.6;--blue:#12484d;--line:#cbdedc;--muted:#4f666b;--panel:#fff;--accent:#d9f1ec}
 *{box-sizing:border-box}body{margin:0;min-width:300px}a{color:#075b62}header{background:#112f36;color:#e5f4f3;padding:12px max(16px,calc((100vw - 1140px)/2));display:flex;gap:16px;align-items:center;justify-content:space-between}header a{color:white;font-weight:800;text-decoration:none;white-space:nowrap}header span{font-size:.875rem;color:#c4dfdf;white-space:nowrap}main{width:min(1140px,calc(100% - 32px));margin:28px auto 40px;min-height:60vh}h1,h2,h3,p,ul,dl,dd{margin:0}h1{font-size:clamp(1.95rem,4vw,3.2rem);line-height:1.13;letter-spacing:-.035em;margin:5px 0 9px}h2{font-size:1.42rem;line-height:1.3;margin-bottom:3px}h3{font-size:1.15rem}p{overflow-wrap:anywhere}footer{border-top:1px solid var(--line);color:var(--muted);text-align:center;font-size:.875rem;padding:15px}.intro{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:26px clamp(17px,4vw,35px);background:#dceced;border:1px solid var(--line);border-radius:20px;margin-bottom:14px}.intro p:not(.kicker){color:#3b565d}.kicker{color:#23626a;letter-spacing:.08em;font-size:.88rem;font-weight:780}.card{background:var(--panel);padding:clamp(14px,2vw,21px);border:1px solid var(--line);border-radius:15px;min-width:0}.grid{display:grid;gap:12px}.two,.teams{grid-template-columns:repeat(2,minmax(0,1fr))}.tile{text-decoration:none;color:inherit;display:block;min-height:120px}.tile:hover{border-color:#12766f}.tile .pill{margin-top:11px}.landing-foot{margin-top:22px}.stack,.form{display:grid;gap:13px}.narrow{max-width:530px;margin:auto}.narrow .textlink{display:inline-block;margin-top:14px}.muted,.empty{color:var(--muted)}.empty{padding:13px 0}.nav,.actions,.flags{display:flex;align-items:center;gap:7px;flex-wrap:wrap}.nav{margin-bottom:14px}.nav a,.nav button{font-weight:750;font-size:.94rem;padding:.48rem .74rem;border-radius:9px;border:1px solid var(--line);color:var(--blue);background:#fff;text-decoration:none}.nav .active{background:var(--blue);color:white}.nav span{margin-right:auto}.teacher-nav{align-items:stretch}
 label{display:grid;gap:4px;font-weight:650}input:not([type="checkbox"]),select,textarea{width:100%;background:#fff;color:inherit;padding:10px 11px;border:1px solid #99b7b5;border-radius:8px;font:inherit;line-height:1.4}textarea{resize:vertical}button{justify-self:start;background:#164d53;color:white;border:1px solid #164d53;border-radius:9px;padding:9px 14px;font:inherit;font-weight:760;cursor:pointer}button.soft{background:#f0f8f7;color:#174b50;border-color:#9ebfba}button:disabled{cursor:default;opacity:.55}a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #248887;outline-offset:2px}.notice{padding:10px 12px;margin-bottom:13px;border-radius:9px;white-space:pre-wrap;background:#d6f3e9;color:#115b46;border:1px solid #aad4c6}.notice.error{background:#ffefdc;border-color:#e0b27b;color:#67390d}.score-list{display:grid;gap:8px}.scale-label,.check{display:flex;align-items:center;justify-content:space-between;gap:12px}.scale-label select{width:min(47%,180px)}.check{justify-content:flex-start}.check input{width:19px;height:19px}.pill{display:inline-block;margin:0;padding:2px 10px;border-radius:999px;background:#e6f0f2;color:#174c57;font-size:.87rem;font-weight:750;white-space:normal}.pill.green{background:#ddf4ea;color:#155e49}.pill.amber{background:#fbebd5;color:#714615}.report-list{margin-bottom:15px}.report-choice,.team-choice{justify-self:stretch;background:#fff;color:#153139;text-align:left;display:flex;gap:8px;align-items:center;justify-content:space-between}.team-choice{align-items:flex-start;flex-direction:column}.report-choice.selected,.team-choice.selected{background:#d8f2ea;border-color:#278878}.split-top{border-top:1px solid var(--line);padding-top:13px}.scroll{overflow:auto}.card+.card{margin-top:0}table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:8px;border-bottom:1px solid var(--line);vertical-align:top}th{white-space:nowrap}.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.stats div{background:#e8f4f3;border-radius:9px;padding:8px}.stats dd{font-size:1.35rem;font-weight:850}.stats small{font-size:.8rem;font-weight:500}details{padding:8px 0;border-bottom:1px solid var(--line)}summary{cursor:pointer;font-weight:720}dt{font-weight:710}dd,.raw-comment{white-space:pre-wrap;overflow-wrap:anywhere;margin:2px 0 10px}fieldset{min-width:0;border:1px solid var(--line);display:grid;gap:12px;border-radius:9px}legend{font-weight:bold}#print-sheet{display:none}.big-code{font-family:monospace;font-size:1.2rem;font-weight:850}.code-cards{display:grid;grid-template-columns:repeat(2,1fr);gap:6mm}.code-cards article{border:1px solid #5a6870;padding:5mm;break-inside:avoid}.code-cards h2{font-size:1rem}
 @media(max-width:650px){.two,.teams{grid-template-columns:1fr}.intro{align-items:flex-start}.nav span{display:none}main{margin-top:14px}.stats div{padding:5px}.stats dt{font-size:.86rem}}
-@media print{@page{margin:13mm}header,main,footer{display:none!important}#print-sheet{display:block;color:#151515}#print-sheet h1{font-size:24px;margin:0 0 12px}#print-sheet h2{margin:13px 0 5px}#print-sheet li{margin:0 0 8px;break-inside:avoid;white-space:pre-wrap}}</style>
+@media print{@page{margin:13mm}header,main,footer{display:none!important}#print-sheet{display:block;color:#151515}#print-sheet h1{font-size:24px;margin:0 0 12px}#print-sheet h2{margin:13px 0 5px}#print-sheet li{margin:0 0 8px;break-inside:avoid;white-space:pre-wrap}}
+.growth-card {max-width: 720px; margin-inline: auto;}
+.growth-card > label {max-width: 260px;}
+.growth-scene {
+  position: relative;
+  display: grid;
+  place-items: end center;
+  min-height: 240px;
+  overflow: hidden;
+  border-radius: 14px;
+  background: radial-gradient(circle at 82% 17%, #fffde6 0 18px, transparent 19px),
+    linear-gradient(#dceff5 0 72%, #d4eed2 72% 89%, #c3e5c0 89%);
+}
+.growth-tree {
+  position: relative;
+  width: 166px;
+  height: 182px;
+  margin-bottom: 26px;
+  transform-origin: center bottom;
+  scale: var(--tree-size, .38);
+}
+.growth-tree i {position: absolute; display: block;}
+.tree-stem {
+  width: 15px; height: 104px; bottom: 0; left: 75px;
+  border-radius: 9px 9px 3px 3px;
+  background: linear-gradient(90deg,#634e45,#93725c);
+}
+.tree-side {
+  z-index: 1;
+  width: 10px; height: 48px; bottom: 32px; left: 92px;
+  rotate: 37deg; border-radius: 10px; background: #795e4e;
+}
+.tree-crown {
+  width: 112px; height: 110px; left: 25px; top: 0;
+  background: radial-gradient(circle at 38% 30%,#8dc982,#4f995d);
+  border-radius: 55% 49% 44% 48%;
+  box-shadow: -31px 37px 0 -13px #74ae70,32px 28px 0 -11px #67a770;
+}
+.stage-0 .tree-side,.stage-1 .tree-side {display: none;}
+.stage-0 .tree-stem,.stage-1 .tree-stem {background: #548866;}
+.stage-0 .tree-crown,.stage-1 .tree-crown {
+  top: 45px; left: 19px; height: 56px; width: 67px;
+  rotate: 26deg; border-radius: 10% 85% 15% 85%;
+  box-shadow: 62px -27px 0 -4px #7aba74;
+}
+.in-bloom .tree-crown {
+  background: radial-gradient(circle at 38% 30%,#ffe4ef,#e984ad);
+  box-shadow: -31px 37px 0 -13px #f4b2ce,32px 28px 0 -11px #ee9bbd;
+}
+.growth-copy {display:grid; gap:8px; text-align:center;}
+.growth-metrics {display:flex; gap:1rem; justify-content:center; flex-wrap:wrap;}
+.growth-copy progress {width:100%; accent-color:#237c65;}
+.sakura {position:absolute; inset:0; pointer-events:none;}
+.sakura i {
+  position:absolute; top:-16px; left:48%; width:11px; height:15px;
+  border-radius:78% 25% 67% 29%; background:#f4a9ca; opacity:0;
+  animation: petal-fall 4s ease-out 2;
+}
+.sakura i:nth-child(3n) {left:18%; background:#ed8cb6; animation-delay:.6s;}
+.sakura i:nth-child(3n+1) {left:70%; animation-delay:1s;}
+.sakura i:nth-child(5n) {left:36%; animation-delay:1.3s;}
+.sakura i:nth-child(4n) {left:84%; animation-delay:.2s;}
+.sakura i:nth-child(7n) {left:10%; animation-delay:1.5s;}
+.sakura i:nth-child(2n) {animation-duration:5.3s;}
+@keyframes petal-fall {
+  0% {transform:translate(0,0) rotate(0deg); opacity:0;}
+  15% {opacity:.9;}
+  95% {opacity:.82;}
+  100% {transform:translate(58px,270px) rotate(425deg); opacity:0;}
+}
+@media (prefers-reduced-motion: reduce) {
+  .sakura i {animation:none; top:28%; opacity:.67; transform:rotate(30deg);}
+  .sakura i:nth-child(2n) {top:54%;}
+}
+</style>
 </head>
 <body data-api-origin="https://class-peer-review-9c46842.classroom-studio.chatgpt.site">
 <header><a href="./">職場人文素養</a><span>期末報告</span></header>
@@ -79,7 +153,7 @@ function loginPage(c,teacher=false,other=false){
 const trialNotice = `<p class="notice">教師試填模式。送出結果只保存在試填區。</p>`;
 function studentHead(title,detail){
   const c=student.class;
-  return header(title,detail,C[c]+" · "+student.name+(student.team?" · "+student.team:""),logoutButton)+`<nav class="nav"><a href="${studentUrl(c)}">學生入口</a><a href="${studentUrl(c, "peer")}">組內互評與個人心得</a><a href="${studentUrl(c, "audience")}">他組報告回饋</a><a href="${studentUrl(c, "popularity")}">最佳人氣獎</a></nav>${student.trial ? trialNotice : ""}`;
+  return header(title,detail,C[c]+" · "+student.name+(student.team?" · "+student.team:""),logoutButton)+`<nav class="nav"><a href="${studentUrl(c)}">學生入口</a><a href="${studentUrl(c, "peer")}">組內互評與個人心得</a><a href="${studentUrl(c, "audience")}">他組報告回饋</a><a href="${studentUrl(c, "growth")}">回饋成長樹</a><a href="${studentUrl(c, "popularity")}">最佳人氣獎</a></nav>${student.trial ? trialNotice : ""}`;
 }
 function studentHome(){
   layout(studentHead("我的填答","從下方選擇要完成的項目。")+`<div class="grid two"><a class="card tile" href="${studentUrl(student.class, "peer")}"><h2>組內互評與個人心得</h2><p>${student.trial ? "可多次送出並確認修改結果。" : "可多次修改，以 1 月 7 日 23:59 截止前最後一次成功送出為準。"}</p><span class="pill">${student.recent?"已送出，可查看":"尚未送出"}</span></a><a class="card tile" href="${studentUrl(student.class, "audience")}"><h2>他組報告回饋</h2><p>${student.trial ? "示範報告已開放，可試送一次回饋。" : "每組報告後開放，到報告當晚 23:59。每位學生每場可送出一次。"}</p><span class="pill">${student.reports.filter(x=>x.submitted).length} 場已送出</span></a><a class="card tile" href="${studentUrl(student.class, "popularity")}"><h2>最佳人氣獎</h2><p>投給你印象最深的報告，並查看當日得獎結果。</p></a></div>`);
@@ -124,17 +198,95 @@ function reportPosition(report) {
 function reportRowLabel(report) {
   return [report.date, reportPosition(report), report.name].filter(Boolean).join(" · ");
 }
+const lengthOfComment = (good,better) => ((good + better).match(/[\p{L}\p{N}]/gu) || []).length;
+function trackComment(form) {
+  if (!form) return;
+  const update = () => {
+    const n = lengthOfComment(form.elements.good.value,form.elements.better.value);
+    form.querySelector("output").textContent = "評語合計 " + n + " 字 · 回饋達標門檻 10 字";
+  };
+  form.addEventListener("input",update);
+  update();
+}
+const commentCounter = '<output class="muted" aria-live="polite"></output>';
+let growthTimer;
+function growthPage(date, sent = false) {
+  clearTimeout(growthTimer);
+  const list = student.growth || [];
+  const currentDay = today();
+  const active = list.find(day => day.date === date) || list.find(day => day.date === currentDay)
+    || list.findLast(day => day.date > currentDay) || list[0];
+  const ratio = active?.total ? active.submitted / active.total : 0;
+  const stage = !ratio ? 0 : ratio >= 1 ? 3 : ratio < .5 ? 1 : 2;
+  const stages = ["小樹苗","長高的樹苗","小樹","大樹"];
+  const earned = active?.earned;
+  const petals = earned ? `<div class="sakura" aria-hidden="true">${"<i></i>".repeat(24)}</div>` : "";
+  const datePicker = list.length ? `<label>報告日期<select id="growth-date">
+    ${list.map(day => `<option value="${esc(day.date)}" ${day.date === active?.date ? "selected" : ""}>${esc(day.date)}</option>`).join("")}
+  </select></label>` : "";
+  layout(studentHead("回饋成長樹","每個報告日都有一棵新樹。你的每份評分，都會讓它長大。")
+    + `<section class="card growth-card stack">${datePicker}
+      <div class="growth-scene ${earned ? "in-bloom" : ""}">
+        <div class="growth-tree stage-${stage}" aria-hidden="true"><i class="tree-stem"></i><i class="tree-side"></i><i class="tree-crown"></i></div>
+        ${petals}
+      </div>
+      <div class="growth-copy">
+      ${earned ? `<h2>恭喜你，獲得加分資格！</h2><p>謝謝你用心給每一組同學回饋。你的觀察與建議，能幫大家知道做得好的地方，也找到下一次可以改進的方向。</p>
+        <p class="muted">${student.trial ? "這是試填示範。" : "已記錄達標，實際加分由老師決定。"}</p>` : `<h2>${stages[stage]}</h2>
+        <p>${!active ? "報告場次排定後，就可以在這裡看見進度。" : active.finalized ? (active.total ? "每組評語合計滿 10 字，完成所有應評組別就能獲得加分資格。" : "這天沒有其他應評的報告組別。") : "老師確認當日實際報告組別後，系統會核對你是否完成全部回饋。"}</p>`}
+      ${active?.total ? `<div class="growth-metrics"><p>已送出評分 <strong>${active.submitted}／${active.total}</strong></p><p>評語滿 10 字 <strong>${active.thoughtful}／${active.total}</strong></p></div>
+      <progress aria-label="報告評分進度" value="${active.submitted}" max="${active.total}"></progress>` : ""}
+      </div>
+      <div class="actions"><a class="pill" href="${studentUrl(student.class,"audience")}">繼續填寫他組回饋</a>
+      <button type="button" id="growth-refresh" class="soft">更新進度</button></div>
+    </section>`);
+  bindLogout();
+  const tree = $(".growth-tree");
+  const size = .38 + ratio * .62;
+  tree.style.setProperty("--tree-size",String(size));
+  if (sent && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    tree.animate([{scale:size * .82},{scale:size * 1.04},{scale:size}],{duration:740,easing:"ease-out"});
+  }
+  if (sent) notice("已儲存回饋，成長樹已更新。");
+  $("#growth-date")?.addEventListener("change",e => growthPage(e.target.value));
+  click("#growth-refresh",async () => {student=await api("student/view");growthPage(active?.date);});
+  if (active?.today && !active.finalized) {
+    growthTimer = setTimeout(async () => {
+      if (!$("#growth-refresh")) return;
+      try {
+        student = await api("student/view");
+        if ($("#growth-refresh") && $("#growth-date")?.value === active.date) growthPage(active.date);
+      } catch (error) {
+        if ($("#growth-refresh")) notice(error.message,"error");
+      }
+    },15000);
+  }
+}
 function audiencePage(chosen=null){
   const report=student.reports.find(x=>x.id===chosen);
-  const available=report&&!report.submitted&&report.opens&&student.now>=report.opens&&student.now<report.closes;
-  const status=r=>r.submitted?"已送出":!r.opens||student.now<r.opens?(r.closes<=student.now?"已截止":"尚未開放"):r.closes<=student.now?"已截止":"可填答";
-  layout(studentHead("他組報告回饋","請選擇你有聽到的報告。"+(student.hours ? " 上課時段 "+student.hours+"（台灣時間）。" : ""))+`${student.trial ? `<p class="notice">要把評分計入正式結果，請到 <a href="${esc(teacherReviewUrl(student.class))}" target="_blank" rel="noopener">教師後台選擇實際報告組別</a>。</p>` : ""}<div class="grid report-list">${student.reports.map(r=>`<button type="button" class="card report-choice ${r.id===chosen?"selected":""}" data-report="${esc(r.id)}" ${status(r)!=="可填答"?"disabled":""}><span>${esc(reportRowLabel(r))}</span><span class="pill">${status(r)}</span></button>`).join("")||empty("老師尚未排定他組回饋場次。")}</div>${available?`<form class="card form" id="feedback-form"><h2>${esc(report.name)}</h2><p class="muted">${esc(report.topic)} · ${taipei(report.closes-60000)} 截止</p><label class="check"><input type="checkbox" name="absent"> 未觀看或無法評分</label><fieldset id="feedback-fields">${audienceFields(student.audienceKeys)}</fieldset>${btn("送出這組的回饋")}</form>`:""}`);
+  const withinWindow = r => r?.opens && student.now >= r.opens && student.now < r.closes;
+  const canSupplement = r => Boolean(r?.ownReview && r.ownReview.characters < 10 && withinWindow(r));
+  const available=report&&!report.submitted&&withinWindow(report);
+  const supplement = canSupplement(report);
+  const status=r=>canSupplement(r)?"可補寫評語":r.submitted?"已送出":!r.opens||student.now<r.opens?(r.closes<=student.now?"已截止":"尚未開放"):r.closes<=student.now?"已截止":"可填答";
+  layout(studentHead("他組報告回饋","請選擇你有聽到的報告。"+(student.hours ? " 上課時段 "+student.hours+"（台灣時間）。" : ""))+`${student.trial ? `<p class="notice">要把評分計入正式結果，請到 <a href="${esc(teacherReviewUrl(student.class))}" target="_blank" rel="noopener">教師後台選擇實際報告組別</a>。</p>` : ""}<div class="grid report-list">${student.reports.map(r=>`<button type="button" class="card report-choice ${r.id===chosen?"selected":""}" data-report="${esc(r.id)}" ${status(r)!=="可填答"&&!canSupplement(r)?"disabled":""}><span>${esc(reportRowLabel(r))}</span><span class="pill">${status(r)}</span></button>`).join("")||empty("老師尚未排定他組回饋場次。")}</div>${available?`<form class="card form" id="feedback-form"><h2>${esc(report.name)}</h2><p class="muted">${esc(report.topic)} · ${taipei(report.closes-60000)} 截止</p><label class="check"><input type="checkbox" name="absent"> 未觀看或無法評分</label><fieldset id="feedback-fields">${audienceFields(student.audienceKeys)}${commentCounter}</fieldset>${btn("送出這組的回饋")}</form>`:supplement?`<form class="card form" id="feedback-supplement">
+    <h2>${esc(report.name)}｜補寫評語</h2>
+    <p>原本的評分已保留。兩欄加起來滿 10 字即可。</p>
+    ${area("值得保留的亮點","good",report.ownReview.good)}
+    ${area("可以改進的地方","better",report.ownReview.better)}
+    ${commentCounter}${btn("儲存補寫的評語")}</form>`:""}`);
   bindLogout();
-  A.querySelectorAll("[data-report]").forEach(b=>b.addEventListener("click",async()=>{try{student=await api("student/view");audiencePage(b.dataset.report);$("#feedback-form")?.scrollIntoView({block:"start"});}catch(e){notice(e.message,"error");}}));
+  A.querySelectorAll("[data-report]").forEach(b=>b.addEventListener("click",async()=>{try{student=await api("student/view");audiencePage(b.dataset.report);($("#feedback-form") || $("#feedback-supplement"))?.scrollIntoView({block:"start"});}catch(e){notice(e.message,"error");}}));
   const absent=$('#feedback-form [name="absent"]');if(absent)absent.addEventListener("change",()=>{$("#feedback-fields").disabled=absent.checked;});
+  trackComment($("#feedback-form"));
+  trackComment($("#feedback-supplement"));
+  handle("#feedback-supplement",async f => {
+    await api("student/feedback",{team:report.id,supplement:true,good:f.get("good"),better:f.get("better")});
+    student=await api("student/view");growthPage(report.date,true);scrollTo(0,0);
+  });
   handle("#feedback-form",async f=>{
     await api("student/feedback",{team:report.id,absent:f.get("absent")==="on",...audienceInput(f, student.audienceKeys)});
-    student=await api("student/view");audiencePage();notice("已送出這場報告的回饋。");scrollTo(0,0);
+    student=await api("student/view");growthPage(report.date,true);scrollTo(0,0);
   });
 }
 function awardResult(winners, minimum) {
@@ -177,6 +329,7 @@ async function start(){
   student=await api("student/view");
   if (part === "peer") peerPage();
   else if (part === "audience") audiencePage();
+  else if (part === "growth") growthPage();
   else if (part === "popularity") await popularityPage();
   else studentHome();
 }
