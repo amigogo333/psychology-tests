@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-TYnwvU7QXZB6TKNiO5CAjg9R7P6FcU8ruP+cxPVOvaQ='; style-src 'sha256-2iEQyh9coXeSjBfR3CqTpx1GAMMGtqe7m2IUyD5Gw+w='; connect-src https://class-peer-review-9c46842.classroom-studio.chatgpt.site; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-GwlRyfuTmqvfKJXs3IOY/I3oWbBqgbccC73e5fpOSY4='; style-src 'sha256-2iEQyh9coXeSjBfR3CqTpx1GAMMGtqe7m2IUyD5Gw+w='; connect-src https://class-peer-review-9c46842.classroom-studio.chatgpt.site; base-uri 'none'; form-action 'none'">
 <title>期末報告互評</title>
 <style>:root{font-family:system-ui,"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;color:#142931;background:#eff5f5;line-height:1.6;--blue:#12484d;--line:#cbdedc;--muted:#4f666b;--panel:#fff;--accent:#d9f1ec}
 *{box-sizing:border-box}body{margin:0;min-width:300px}a{color:#075b62}header{background:#112f36;color:#e5f4f3;padding:12px max(16px,calc((100vw - 1140px)/2));display:flex;gap:16px;align-items:center;justify-content:space-between}header a{color:white;font-weight:800;text-decoration:none;white-space:nowrap}header span{font-size:.875rem;color:#c4dfdf;white-space:nowrap}main{width:min(1140px,calc(100% - 32px));margin:28px auto 40px;min-height:60vh}h1,h2,h3,p,ul,dl,dd{margin:0}h1{font-size:clamp(1.95rem,4vw,3.2rem);line-height:1.13;letter-spacing:-.035em;margin:5px 0 9px}h2{font-size:1.42rem;line-height:1.3;margin-bottom:3px}h3{font-size:1.15rem}p{overflow-wrap:anywhere}footer{border-top:1px solid var(--line);color:var(--muted);text-align:center;font-size:.875rem;padding:15px}.intro{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:26px clamp(17px,4vw,35px);background:#dceced;border:1px solid var(--line);border-radius:20px;margin-bottom:14px}.intro p:not(.kicker){color:#3b565d}.kicker{color:#23626a;letter-spacing:.08em;font-size:.88rem;font-weight:780}.card{background:var(--panel);padding:clamp(14px,2vw,21px);border:1px solid var(--line);border-radius:15px;min-width:0}.grid{display:grid;gap:12px}.two,.teams{grid-template-columns:repeat(2,minmax(0,1fr))}.tile{text-decoration:none;color:inherit;display:block;min-height:120px}.tile:hover{border-color:#12766f}.tile .pill{margin-top:11px}.landing-foot{margin-top:22px}.stack,.form{display:grid;gap:13px}.narrow{max-width:530px;margin:auto}.narrow .textlink{display:inline-block;margin-top:14px}.muted,.empty{color:var(--muted)}.empty{padding:13px 0}.nav,.actions,.flags{display:flex;align-items:center;gap:7px;flex-wrap:wrap}.nav{margin-bottom:14px}.nav a,.nav button{font-weight:750;font-size:.94rem;padding:.48rem .74rem;border-radius:9px;border:1px solid var(--line);color:var(--blue);background:#fff;text-decoration:none}.nav .active{background:var(--blue);color:white}.nav span{margin-right:auto}.teacher-nav{align-items:stretch}
@@ -75,12 +75,13 @@ function loginPage(c,teacher=false,other=false){
   bindLogout();
   handle("#login",async f=>{await api(teacher?"teacher-login":"student-login",teacher?{password:f.get("password"),otp:f.get("otp")}:{class:c,sid:f.get("sid").trim(),code:f.get("code")});location.reload();});
 }
+const trialNotice = `<p class="notice">教師試填模式。送出結果只保存在試填區。</p>`;
 function studentHead(title,detail){
   const c=student.class;
-  return header(title,detail,C[c]+" · "+student.name+(student.team?" · "+student.team:""),logoutButton)+`<nav class="nav"><a href="${studentUrl(c)}">學生入口</a><a href="${studentUrl(c, "peer")}">組內互評與個人心得</a><a href="${studentUrl(c, "audience")}">他組報告回饋</a></nav>`;
+  return header(title,detail,C[c]+" · "+student.name+(student.team?" · "+student.team:""),logoutButton)+`<nav class="nav"><a href="${studentUrl(c)}">學生入口</a><a href="${studentUrl(c, "peer")}">組內互評與個人心得</a><a href="${studentUrl(c, "audience")}">他組報告回饋</a></nav>${student.trial ? trialNotice : ""}`;
 }
 function studentHome(){
-  layout(studentHead("我的填答","從下方選擇要完成的項目。")+`<div class="grid two"><a class="card tile" href="${studentUrl(student.class, "peer")}"><h2>組內互評與個人心得</h2><p>可多次修改，以 1 月 7 日 23:59 截止前最後一次成功送出為準。</p><span class="pill">${student.recent?"已送出，可查看":"尚未送出"}</span></a><a class="card tile" href="${studentUrl(student.class, "audience")}"><h2>他組報告回饋</h2><p>每組報告後開放，到報告當晚 23:59。每位學生每場可送出一次。</p><span class="pill">${student.reports.filter(x=>x.submitted).length} 場已送出</span></a></div>`);
+  layout(studentHead("我的填答","從下方選擇要完成的項目。")+`<div class="grid two"><a class="card tile" href="${studentUrl(student.class, "peer")}"><h2>組內互評與個人心得</h2><p>${student.trial ? "可多次送出並確認修改結果。" : "可多次修改，以 1 月 7 日 23:59 截止前最後一次成功送出為準。"}</p><span class="pill">${student.recent?"已送出，可查看":"尚未送出"}</span></a><a class="card tile" href="${studentUrl(student.class, "audience")}"><h2>他組報告回饋</h2><p>${student.trial ? "示範報告已開放，可試送一次回饋。" : "每組報告後開放，到報告當晚 23:59。每位學生每場可送出一次。"}</p><span class="pill">${student.reports.filter(x=>x.submitted).length} 場已送出</span></a></div>`);
   bindLogout();
 }
 function scaleInput(title,name,max,current,allowUnknown,closed=false){
@@ -88,12 +89,12 @@ function scaleInput(title,name,max,current,allowUnknown,closed=false){
 }
 function area(title,name,value="",required=false,closed=false){return `<label>${esc(title)}<textarea rows="3" name="${name}" maxlength="2000" ${required?"required":""} ${closed?"readonly":""}>${esc(value)}</textarea></label>`;}
 function peerPage(){
-  const closed=student.now>=student.deadline;
+  const closed = !student.trial && student.now >= student.deadline;
   if(!student.grouped){layout(studentHead("組內互評與個人心得","尚未分組，請聯絡老師確認名單。"));bindLogout();return;}
   const old=new Map((student.recent?.ratings||[]).map(x=>[x.key,x]));
   const q=student.recent?.questions||[];
   const form=`<form class="stack" id="peer-form">${student.peers.length?`<section class="card"><h2>逐位組員互評</h2><p class="muted">1 分為很少做到，3 分為大致做到，5 分為持續做到。可選「無法判斷」。</p></section>${student.peers.map((m,i)=>`<section class="card form"><h3>${esc(m.name)}</h3><div class="score-list">${student.peerKeys.map((k,j)=>scaleInput(k,"p"+i+"_"+j,5,old.get(m.key)?.values[j],true,closed)).join("")}</div>${area("具體事例或補充（選填）","note"+i,old.get(m.key)?.note,false,closed)}</section>`).join("")}`:""}<section class="card form"><h2>個人心得</h2>${area(student.peers.length?"你覺得這次小組合作最困難的部分是什麼？":"你覺得這次準備報告最困難的部分是什麼？","difficulty",q[0],true,closed)}${area(student.peers.length?"回顧這次小組合作，你有什麼心得或感想？":"回顧這次準備報告，你有什麼心得或感想？","reflection",q[1],true,closed)}${student.peers.length?area("紙本分工紀錄中，有沒有你想補充的地方？（選填）","extra",q[2],false,closed):""}</section>${closed?"":btn(student.recent?"重新送出互評與心得":"送出互評與心得")}</form>`;
-  layout(studentHead("組內互評與個人心得",(closed?"已截止。":"截止時間為 2027/1/7 晚上 23:59（台灣時間）。")+(student.recent?" 最近送出 "+taipei(student.recent.at):""))+form);
+  layout(studentHead("組內互評與個人心得",(closed?"已截止。":student.trial ? "請用示範組員試填，可修改後重新送出。" : "截止時間為 2027/1/7 晚上 23:59（台灣時間）。")+(student.recent?" 最近送出 "+taipei(student.recent.at):""))+form);
   bindLogout();handle("#peer-form",async f=>{
     const ratings=student.peers.map((m,i)=>({key:m.key,values:student.peerKeys.map((_,j)=>Number(f.get("p"+i+"_"+j))),note:f.get("note"+i)||""}));
     const result=await api("student/peer",{ratings,difficulty:f.get("difficulty"),reflection:f.get("reflection"),extra:f.get("extra")||""});
