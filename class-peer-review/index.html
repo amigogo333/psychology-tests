@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-nmC1NDyNWlpn3cw0jkoBxe95oit7StutPEkxMT07spQ='; style-src 'sha256-K9CreZEWP3x9e/G06vLR6P5lR6Try5fKYv+Ojk6b2To='; connect-src https://class-peer-review-9c46842.classroom-studio.chatgpt.site; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-cyWO4VGYh39efbK6xdXWVCDh0E7LGb1g24zBYi4/OkI='; style-src 'sha256-K9CreZEWP3x9e/G06vLR6P5lR6Try5fKYv+Ojk6b2To='; connect-src https://class-peer-review-9c46842.classroom-studio.chatgpt.site; base-uri 'none'; form-action 'none'">
 <title>期末報告互評</title>
 <style>:root{font-family:system-ui,"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;color:#142931;background:#eff5f5;line-height:1.6;--blue:#12484d;--line:#cbdedc;--muted:#4f666b;--panel:#fff;--accent:#d9f1ec}
 *{box-sizing:border-box}body{margin:0;min-width:300px}a{color:#075b62}header{background:#112f36;color:#e5f4f3;padding:12px max(16px,calc((100vw - 1140px)/2));display:flex;gap:16px;align-items:center;justify-content:space-between}header a{color:white;font-weight:800;text-decoration:none;white-space:nowrap}header span{font-size:.875rem;color:#c4dfdf;white-space:nowrap}main{width:min(1140px,calc(100% - 32px));margin:28px auto 40px;min-height:60vh}h1,h2,h3,p,ul,dl,dd{margin:0}h1{font-size:clamp(1.95rem,4vw,3.2rem);line-height:1.13;letter-spacing:-.035em;margin:5px 0 9px}h2{font-size:1.42rem;line-height:1.3;margin-bottom:3px}h3{font-size:1.15rem}p{overflow-wrap:anywhere}footer{border-top:1px solid var(--line);color:var(--muted);text-align:center;font-size:.875rem;padding:15px}.intro{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:26px clamp(17px,4vw,35px);background:#dceced;border:1px solid var(--line);border-radius:20px;margin-bottom:14px}.intro p:not(.kicker){color:#3b565d}.kicker{color:#23626a;letter-spacing:.08em;font-size:.88rem;font-weight:780}.card{background:var(--panel);padding:clamp(14px,2vw,21px);border:1px solid var(--line);border-radius:15px;min-width:0}.grid{display:grid;gap:12px}.two,.teams{grid-template-columns:repeat(2,minmax(0,1fr))}.tile{text-decoration:none;color:inherit;display:block;min-height:120px}.tile:hover{border-color:#12766f}.tile .pill{margin-top:11px}.landing-foot{margin-top:22px}.stack,.form{display:grid;gap:13px}.narrow{max-width:530px;margin:auto}.narrow .textlink{display:inline-block;margin-top:14px}.muted,.empty{color:var(--muted)}.empty{padding:13px 0}.nav,.actions,.flags{display:flex;align-items:center;gap:7px;flex-wrap:wrap}.nav{margin-bottom:14px}.nav a,.nav button{font-weight:750;font-size:.94rem;padding:.48rem .74rem;border-radius:9px;border:1px solid var(--line);color:var(--blue);background:#fff;text-decoration:none}.nav .active{background:var(--blue);color:white}.nav span{margin-right:auto}.teacher-nav{align-items:stretch}
@@ -264,7 +264,7 @@ function audienceInput(form, keys) {
 function reportPosition(report) {
   if (report.report_status === "skipped") return "當天未報告";
   if (report.report_status === "waitlist") {
-    return report.report_order > 6 ? "候補 " + (report.report_order - 6) : "候補";
+    return report.waitRank ? "候補 " + report.waitRank : "候補";
   }
   const position = report.report_order ? "第 " + report.report_order + " 組" : "";
   if (report.report_status === "tentative") return [position, "暫排"].filter(Boolean).join(" · ");
@@ -434,7 +434,9 @@ function growthPage(date, sent = false) {
     },15000);
   }
 }
+let reportRefreshTimer;
 function audiencePage(chosen=null){
+  clearTimeout(reportRefreshTimer);
   const report = student.reports.find(item => item.id === chosen);
   const withinWindow = r => Boolean(r?.opens && r.report_status !== "skipped" &&
     student.now >= r.opens && student.now < r.closes);
@@ -458,7 +460,7 @@ function audiencePage(chosen=null){
   </form>`;
   layout(studentHead("他組報告回饋",detail) + `
     ${student.trial ? `<p class="notice">要把評分計入正式結果，請到 <a href="${esc(teacherReviewUrl(student.class))}" target="_blank" rel="noopener">教師後台選擇實際報告組別</a>。</p>` : ""}
-    <div class="grid report-list">${student.reports.map(r => `<button type="button" class="card report-choice ${r.id === chosen ? "selected" : ""}" data-report="${esc(r.id)}" ${withinWindow(r) ? "" : "disabled"}>
+    <div id="audience-reports" class="grid report-list">${student.reports.map(r => `<button type="button" class="card report-choice ${r.id === chosen ? "selected" : ""}" data-report="${esc(r.id)}" ${withinWindow(r) ? "" : "disabled"}>
       <span>${esc(reportRowLabel(r))}</span><span class="pill">${status(r)}</span></button>`).join("") || empty("老師尚未排定他組回饋場次。")}</div>${form}`);
   bindLogout();
   A.querySelectorAll("[data-report]").forEach(button => button.addEventListener("click",async () => {
@@ -477,6 +479,31 @@ function audiencePage(chosen=null){
     growthPage(report.date,true);
     scrollTo(0,0);
   });
+  if (!student.trial && !available) {
+    const checkSchedule = async () => {
+      if (!$("#audience-reports") || $("#feedback-form")) return;
+      try {
+        if (!document.hidden) {
+          const latest = await api("student/view");
+          if (!$("#audience-reports") || $("#feedback-form")) return;
+          const previous = student;
+          const availability = data => data.reports.map(r => [
+            r.id,r.date,r.report_order,r.report_status,
+            data.now >= r.closes,Boolean(r.opens && data.now >= r.opens),r.submitted
+          ]);
+          student = latest;
+          if (JSON.stringify(availability(previous)) !== JSON.stringify(availability(latest))) {
+            audiencePage();
+            return;
+          }
+        }
+      } catch {
+        // Retry at the next interval if the device is briefly offline.
+      }
+      reportRefreshTimer = setTimeout(checkSchedule,15000);
+    };
+    reportRefreshTimer = setTimeout(checkSchedule,15000);
+  }
 }
 function awardResult(winners, minimum) {
   if (!winners.length) return `<p>從缺，最高票未達 ${minimum} 位同學。</p>`;
