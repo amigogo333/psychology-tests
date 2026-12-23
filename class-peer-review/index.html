@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-cGUBiVhU3Uulm6zBjvuV/7BNJGIiKw5UGFBy+ckrNRc='; style-src 'sha256-K9CreZEWP3x9e/G06vLR6P5lR6Try5fKYv+Ojk6b2To='; connect-src https://class-peer-review-9c46842.classroom-studio.chatgpt.site; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-ruEJbH7Z3NXJT2m9N26lshIk3AYIULfqwmn6RwNKH8c='; style-src 'sha256-K9CreZEWP3x9e/G06vLR6P5lR6Try5fKYv+Ojk6b2To='; connect-src https://class-peer-review-9c46842.classroom-studio.chatgpt.site; base-uri 'none'; form-action 'none'">
 <title>期末報告互評</title>
 <style>:root{font-family:system-ui,"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;color:#142931;background:#eff5f5;line-height:1.6;--blue:#12484d;--line:#cbdedc;--muted:#4f666b;--panel:#fff;--accent:#d9f1ec}
 *{box-sizing:border-box}body{margin:0;min-width:300px}a{color:#075b62}header{background:#112f36;color:#e5f4f3;padding:12px max(16px,calc((100vw - 1140px)/2));display:flex;gap:16px;align-items:center;justify-content:space-between}header a{color:white;font-weight:800;text-decoration:none;white-space:nowrap}header span{font-size:.875rem;color:#c4dfdf;white-space:nowrap}main{width:min(1140px,calc(100% - 32px));margin:28px auto 40px;min-height:60vh}h1,h2,h3,p,ul,dl,dd{margin:0}h1{font-size:clamp(1.95rem,4vw,3.2rem);line-height:1.13;letter-spacing:-.035em;margin:5px 0 9px}h2{font-size:1.42rem;line-height:1.3;margin-bottom:3px}h3{font-size:1.15rem}p{overflow-wrap:anywhere}footer{border-top:1px solid var(--line);color:var(--muted);text-align:center;font-size:.875rem;padding:15px}.intro{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:26px clamp(17px,4vw,35px);background:#dceced;border:1px solid var(--line);border-radius:20px;margin-bottom:14px}.intro p:not(.kicker){color:#3b565d}.kicker{color:#23626a;letter-spacing:.08em;font-size:.88rem;font-weight:780}.card{background:var(--panel);padding:clamp(14px,2vw,21px);border:1px solid var(--line);border-radius:15px;min-width:0}.grid{display:grid;gap:12px}.two,.teams{grid-template-columns:repeat(2,minmax(0,1fr))}.tile{text-decoration:none;color:inherit;display:block;min-height:120px}.tile:hover{border-color:#12766f}.tile .pill{margin-top:11px}.landing-foot{margin-top:22px}.stack,.form{display:grid;gap:13px}.narrow{max-width:530px;margin:auto}.narrow .textlink{display:inline-block;margin-top:14px}.muted,.empty{color:var(--muted)}.empty{padding:13px 0}.nav,.actions,.flags{display:flex;align-items:center;gap:7px;flex-wrap:wrap}.nav{margin-bottom:14px}.nav a,.nav button{font-weight:750;font-size:.94rem;padding:.48rem .74rem;border-radius:9px;border:1px solid var(--line);color:var(--blue);background:#fff;text-decoration:none}.nav .active{background:var(--blue);color:white}.nav span{margin-right:auto}.teacher-nav{align-items:stretch}
@@ -229,6 +229,12 @@ function peerPage(){
   const hasPeers = student.peers.length > 0;
   const form = `<form class="stack" id="peer-form">
     ${hasPeers ? `<section class="card"><h2>逐位組員互評</h2><p class="muted">${instructions}</p></section>${peerFields}` : ""}
+    <section class="card form"><h2>自我評分</h2>
+      <label>你給自己打幾分？（滿分 100 分，選填）
+        <input type="number" name="selfScore" min="0" max="100" step="1"
+          value="${student.recent?.selfScore ?? ""}" ${closed ? "disabled" : ""}>
+      </label>
+    </section>
     <section class="card form"><h2>個人心得</h2>
       ${area(hasPeers?"你覺得這次小組合作最困難的部分是什麼？":"你覺得這次準備報告最困難的部分是什麼？","difficulty",q[0],true,closed)}
       ${area(hasPeers?"回顧這次小組合作，你有什麼心得或感想？":"回顧這次準備報告，你有什麼心得或感想？","reflection",q[1],true,closed)}
@@ -246,7 +252,11 @@ function peerPage(){
       }),
       note: f.get("note"+index) || ""
     }));
-    const result=await api("student/peer",{rubricVersion:rubric?.version,ratings,difficulty:f.get("difficulty"),reflection:f.get("reflection"),extra:f.get("extra")||""});
+    const selfScore = f.get("selfScore");
+    const result=await api("student/peer",{
+      rubricVersion:rubric?.version,ratings,selfScore:selfScore === "" ? null : Number(selfScore),
+      difficulty:f.get("difficulty"),reflection:f.get("reflection"),extra:f.get("extra")||""
+    });
     student=await api("student/view");peerPage();notice("已送出。時間為 "+taipei(result.at)+"。");
     scrollTo(0,0);
   });
