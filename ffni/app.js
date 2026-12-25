@@ -23,8 +23,9 @@ document.querySelectorAll('.frequency').forEach(s=>s.innerHTML='<option value=""
 $('jump').innerHTML=Array.from({length:pages},(_,i)=>`<option value="${i}">第 ${i+1} 頁</option>`).join('');
 const stored=readStorage(STATE_KEY);
 if(stored?.version===instrument.version&&Array.isArray(stored.answers)&&stored.answers.length===148&&stored.answers.every(x=>x===null||Number.isInteger(x)&&x>=1&&x<=5)&&Number.isInteger(stored.page)&&stored.page>=0&&stored.page<pages&&typeof stored.id==='string'&&stored.profile&&typeof stored.profile==='object')state=stored;
-const incomingEntry=readStorage(ENTRY_KEY);
-if(!state.entry&&incomingEntry?.version==='npi16-material-v1'&&Array.isArray(incomingEntry.answers)&&incomingEntry.answers.length===16&&incomingEntry.answers.every(x=>x===0||x===1)&&Number.isInteger(incomingEntry.total)&&incomingEntry.total>=0&&incomingEntry.total<=16)state.entry=incomingEntry;
+function readEntry(){const e=readStorage(ENTRY_KEY);return e?.version==='npi16-material-v1'&&Array.isArray(e.answers)&&e.answers.length===16&&e.answers.every(x=>x===0||x===1)&&Number.isInteger(e.total)&&e.total>=0&&e.total<=16?e:null;}
+// Keep saved FFNI progress; use the latest short test unless this attempt was already sent.
+if(!state.delivery)state.entry=readEntry()||state.entry;
 let collectionStatus = 'unconfigured', disclosure = null, sending = false;
 let deliveryError = '';
 const collection = connectReceiver(receiverUrl, instrument.version, (status, config) => {
@@ -152,7 +153,7 @@ $('edit-profile').onclick=()=>{editingProfile=true;hydrateProfile();show('backgr
 $('edit-answers').onclick=()=>move(0);
 $('print').onclick=()=>{const details=[...document.querySelectorAll('#facet-results details')],previous=details.map(d=>d.open);details.forEach(d=>d.open=true);window.print();details.forEach((d,i)=>d.open=previous[i]);};
 $('download').onclick=()=>{const payload={schemaVersion:'self-exploration-export-v1',instrumentVersion:instrument.version,translationStatus:instrument.translationStatus,id:state.id,startedAt:state.startedAt,finishedAt:state.finishedAt,entry:state.entry,profile:state.profile,answers:state.answers,scores:scoreFFNI(state.answers),submissionStatus:state.delivery?.status||'local',privacy:'個人下載檔不含聯絡信箱。'};const url=URL.createObjectURL(new Blob([JSON.stringify(payload,null,2)],{type:'application/json'}));const a=document.createElement('a');a.href=url;a.download=`FFNI-${state.id.slice(0,8)}.json`;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);};
-function reset(clearEntry=true){try{sessionStorage.removeItem(STATE_KEY);if(clearEntry)sessionStorage.removeItem(ENTRY_KEY);}catch{}state={version:instrument.version,id:crypto.randomUUID(),startedAt:null,finishedAt:null,answers:Array(148).fill(null),page:0,profile:{},entry:clearEntry?null:state.entry};$('email').value='';deliveryError='';profileForm.reset();editingProfile=false;welcome();}
+function reset(clearEntry=true){try{sessionStorage.removeItem(STATE_KEY);if(clearEntry)sessionStorage.removeItem(ENTRY_KEY);}catch{}state={version:instrument.version,id:crypto.randomUUID(),startedAt:null,finishedAt:null,answers:Array(148).fill(null),page:0,profile:{},entry:clearEntry?null:readEntry()||state.entry};$('email').value='';deliveryError='';profileForm.reset();editingProfile=false;welcome();}
 $('clear-all').onclick=()=>{if(confirm('清除此分頁中的 FFNI、背景與入口資料？這只會清除裝置上的資料。'))reset();};
 collection.start();
 welcome();
